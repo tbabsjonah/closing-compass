@@ -6,30 +6,32 @@
 <title>ClosingCompass — Ontario Home Closing Checklist</title>
 <style>
   :root {
-    --primary: #1e3a5f;
-    --primary-dark: #142a47;
-    --primary-light: #2c5282;
-    --accent: #c8924a;
-    --accent-dark: #a8762e;
-    --bg: #f7f5f0;
+    --primary: #2a5e4a;
+    --primary-dark: #173a2c;
+    --primary-light: #3d7a63;
+    --accent: #e07a52;
+    --accent-dark: #b8552e;
+    --bg: #faf6ed;
     --card: #ffffff;
-    --text: #1f2933;
+    --text: #1f2a33;
     --muted: #6b7280;
-    --border: #e5e0d6;
-    --border-strong: #c9c2b3;
+    --border: #ebe6d4;
+    --border-strong: #cfc6ad;
     --success: #2f7a4d;
     --success-bg: #e6f3ec;
-    --warning: #b86e00;
-    --warning-bg: #fff3e0;
-    --danger: #b91c1c;
+    --warning: #c47700;
+    --warning-bg: #fef4e0;
+    --danger: #c43030;
     --danger-bg: #fde8e8;
-    --info: #1e40af;
-    --info-bg: #e0e7ff;
+    --info: #2d5fbf;
+    --info-bg: #e7eefb;
+    --calendar-day: #f9f5ec;
+    --calendar-today: #fff6db;
     --shadow-sm: 0 1px 2px rgba(0,0,0,0.04);
     --shadow: 0 2px 6px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
     --shadow-lg: 0 10px 30px rgba(0,0,0,0.1), 0 2px 6px rgba(0,0,0,0.04);
-    --radius: 8px;
-    --radius-lg: 12px;
+    --radius: 10px;
+    --radius-lg: 14px;
   }
   * { box-sizing: border-box; }
   html, body { margin: 0; padding: 0; }
@@ -328,6 +330,66 @@
   .checklist-item.completed .item-title { text-decoration: line-through; color: var(--muted); }
   .checklist-item.overdue { border-left: 4px solid var(--danger); }
   .checklist-item.due-soon { border-left: 4px solid var(--warning); }
+  .checklist-item.not-applicable {
+    background: #f3f0e8;
+    border-color: #d4ccb8;
+    border-left: 4px solid var(--muted);
+    opacity: 0.75;
+  }
+  .checklist-item.not-applicable .item-title { text-decoration: line-through; color: var(--muted); }
+  .checklist-item.not-applicable input[type="checkbox"] { visibility: hidden; }
+  .na-pill {
+    display: inline-block;
+    padding: 2px 9px;
+    background: var(--border-strong);
+    color: var(--text);
+    border-radius: 10px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+  }
+
+  /* Celebration */
+  .celebrate-overlay {
+    position: fixed; inset: 0;
+    background: rgba(20, 30, 50, 0.55);
+    display: grid; place-items: center;
+    padding: 1rem; z-index: 250;
+    animation: fadeIn 0.2s;
+  }
+  .celebrate-card {
+    background: white;
+    padding: 2.25rem 2.5rem;
+    border-radius: 20px;
+    box-shadow: var(--shadow-lg);
+    text-align: center;
+    max-width: 420px;
+    width: 100%;
+    animation: celebrate-in 0.4s cubic-bezier(.34,1.56,.64,1);
+    position: relative;
+    overflow: hidden;
+  }
+  .celebrate-card::before {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(135deg, transparent 0%, rgba(224,122,82,0.08) 100%);
+    pointer-events: none;
+  }
+  .celebrate-emoji {
+    font-size: 4.5rem;
+    line-height: 1;
+    animation: celebrate-bounce 1s ease-in-out infinite;
+    display: inline-block;
+  }
+  .celebrate-title { font-size: 1.5rem; font-weight: 700; color: var(--primary); margin-top: 0.5rem; }
+  .celebrate-msg { color: var(--muted); margin: 0.5rem 0 1.25rem; }
+  @keyframes celebrate-in {
+    from { transform: scale(0.5); opacity: 0; }
+    to   { transform: scale(1);   opacity: 1; }
+  }
+  @keyframes celebrate-bounce {
+    0%, 100% { transform: translateY(0) rotate(-3deg); }
+    50%      { transform: translateY(-8px) rotate(3deg); }
+  }
   .checklist-item input[type="checkbox"] {
     width: 20px; height: 20px;
     margin-top: 2px;
@@ -558,6 +620,32 @@
     letter-spacing: 0.04em;
   }
 
+  /* Inline co-buyer row (on the add/edit property form) */
+  .cobuyer-row {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1rem 1rem 0.4rem;
+    margin-bottom: 0.625rem;
+    background: #fcfaf2;
+  }
+  .cobuyer-row-header {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 0.5rem;
+  }
+  .cobuyer-row-label {
+    font-size: 0.7rem; font-weight: 700; color: var(--accent-dark);
+    text-transform: uppercase; letter-spacing: 0.05em;
+  }
+  .cobuyer-empty {
+    border: 2px dashed var(--border-strong);
+    border-radius: var(--radius);
+    padding: 1rem;
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.9rem;
+    margin-bottom: 0.5rem;
+  }
+
   /* Co-purchaser */
   .copurchaser-card {
     border: 1px solid var(--border);
@@ -609,6 +697,167 @@
   .gap-2 { gap: 1rem; }
   .nowrap { white-space: nowrap; }
 
+  /* Welcome banner */
+  .welcome-banner {
+    background: linear-gradient(120deg, #fef3e2 0%, #e8f5ee 100%);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent);
+    border-radius: var(--radius-lg);
+    padding: 1rem 1.25rem;
+    margin-bottom: 1.5rem;
+    display: flex; gap: 0.875rem; align-items: center;
+  }
+  .welcome-emoji { font-size: 2.25rem; line-height: 1; }
+  .welcome-title { font-size: 1.125rem; font-weight: 700; color: var(--primary); }
+  .welcome-sub { color: var(--muted); font-size: 0.9rem; margin-top: 2px; }
+  .cat-icon { font-size: 1.05em; margin-right: 4px; }
+
+  /* Calendar */
+  .calendar-wrap { background: var(--card); border-radius: var(--radius-lg); padding: 1.25rem; box-shadow: var(--shadow); margin-bottom: 1rem; }
+  .calendar-header {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 1rem; flex-wrap: wrap; gap: 0.5rem;
+  }
+  .calendar-title { font-size: 1.25rem; font-weight: 700; color: var(--primary); }
+  .calendar-nav { display: flex; gap: 0.4rem; align-items: center; }
+  .calendar-legend { display: flex; gap: 0.75rem; flex-wrap: wrap; font-size: 0.75rem; margin-bottom: 0.75rem; }
+  .legend-item { display: inline-flex; align-items: center; gap: 0.35rem; color: var(--muted); }
+  .legend-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+  .calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+  }
+  .calendar-dow {
+    text-align: center;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--muted);
+    padding: 6px 0;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .calendar-day {
+    min-height: 88px;
+    background: var(--calendar-day);
+    border: 1px solid transparent;
+    border-radius: var(--radius);
+    padding: 4px 6px;
+    cursor: pointer;
+    transition: border-color 0.1s, transform 0.05s;
+    display: flex; flex-direction: column;
+    overflow: hidden;
+  }
+  .calendar-day:hover { border-color: var(--accent); }
+  .calendar-day.muted { opacity: 0.4; background: transparent; cursor: default; }
+  .calendar-day.muted:hover { border-color: transparent; }
+  .calendar-day.today { background: var(--calendar-today); border-color: var(--accent); }
+  .calendar-day.closing { background: linear-gradient(135deg, #ffe7d6 0%, #ffd4a8 100%); border-color: var(--accent); }
+  .calendar-day.selected { outline: 2px solid var(--primary); }
+  .day-num { font-size: 0.85rem; font-weight: 600; color: var(--text); }
+  .day-num.today-num { color: var(--accent-dark); }
+  .day-events { display: flex; flex-direction: column; gap: 2px; margin-top: 4px; overflow: hidden; }
+  .day-event {
+    font-size: 0.7rem;
+    padding: 1px 5px;
+    border-radius: 4px;
+    background: var(--info-bg);
+    color: var(--info);
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
+  }
+  .day-event.checklist { background: #e6f3ec; color: var(--success); }
+  .day-event.meeting { background: #fef0e2; color: var(--accent-dark); }
+  .day-event.closing { background: var(--accent); color: white; font-weight: 700; }
+  .day-event.overdue { background: var(--danger-bg); color: var(--danger); }
+  .day-more { font-size: 0.65rem; color: var(--muted); }
+  .calendar-details {
+    margin-top: 1rem;
+    padding: 1rem;
+    background: #fcfaf2;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+  }
+  .calendar-details h4 { margin: 0 0 0.5rem; }
+  .detail-event {
+    padding: 0.5rem 0.75rem;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 0.4rem;
+    display: flex; gap: 0.5rem; align-items: flex-start;
+  }
+  .detail-event-icon { font-size: 1.2rem; }
+  @media (max-width: 600px) {
+    .calendar-day { min-height: 56px; padding: 2px 3px; }
+    .day-event { font-size: 0.6rem; padding: 0 3px; }
+    .day-num { font-size: 0.75rem; }
+  }
+
+  /* Meeting card */
+  .meeting-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent);
+    border-radius: var(--radius);
+    padding: 0.875rem 1rem;
+    margin-bottom: 0.75rem;
+    display: flex; gap: 0.875rem; justify-content: space-between;
+    align-items: flex-start;
+  }
+  .meeting-card.past { opacity: 0.7; border-left-color: var(--muted); }
+  .meeting-type-pill {
+    display: inline-block; padding: 2px 8px;
+    background: var(--primary); color: white;
+    border-radius: 10px; font-size: 0.7rem; font-weight: 600;
+    text-transform: uppercase; letter-spacing: 0.04em;
+  }
+  .meeting-when {
+    font-weight: 700; color: var(--primary);
+    margin-top: 0.25rem;
+  }
+  .meeting-meta { font-size: 0.85rem; color: var(--muted); margin-top: 4px; }
+
+  /* Selection gallery */
+  .selection-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1rem;
+  }
+  .selection-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    display: flex; flex-direction: column;
+    transition: transform 0.1s, box-shadow 0.15s;
+  }
+  .selection-card:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+  .selection-photo {
+    width: 100%; aspect-ratio: 4/3; object-fit: cover;
+    background: var(--bg); display: block;
+    cursor: zoom-in;
+  }
+  .selection-photo-placeholder {
+    width: 100%; aspect-ratio: 4/3;
+    display: grid; place-items: center;
+    background: var(--bg); color: var(--muted);
+    font-size: 2rem;
+  }
+  .selection-body { padding: 0.75rem; flex: 1; display: flex; flex-direction: column; gap: 0.25rem; }
+  .selection-label { font-weight: 600; }
+  .selection-room { font-size: 0.75rem; color: var(--accent-dark); font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
+  .selection-notes { font-size: 0.825rem; color: var(--muted); }
+  .selection-actions { display: flex; gap: 0.4rem; padding: 0 0.75rem 0.75rem; }
+  .lightbox-backdrop {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.85);
+    z-index: 300; display: grid; place-items: center;
+    padding: 1rem; cursor: zoom-out;
+  }
+  .lightbox-img { max-width: 95vw; max-height: 95vh; box-shadow: var(--shadow-lg); border-radius: var(--radius); }
+
   /* Scrollbar */
   ::-webkit-scrollbar { width: 10px; height: 10px; }
   ::-webkit-scrollbar-track { background: transparent; }
@@ -630,9 +879,20 @@
 /* ---------- Constants ---------- */
 const STORAGE_KEY = 'closingcompass_v1';
 const SESSION_KEY = 'closingcompass_session_v1';
-const HOME_TYPES = ['Single Detached', 'Semi-Detached', 'Townhome', 'Condo'];
-const CONTACT_TYPES = ['Lawyer', 'Mortgage Broker', 'Home Inspector', 'Builder', 'Real Estate Agent', 'Insurance Broker', 'Other'];
-const RELATIONSHIPS = ['Spouse', 'Partner', 'Co-Purchaser', 'Family Member', 'Friend', 'Other'];
+const HOME_TYPES = ['Single Family Home', 'Semi-Detached', 'Townhome', 'Condo'];
+const CONTACT_TYPES = ['Lawyer', 'Mortgage Broker', 'Lender', 'Insurance Broker', 'Insurance Company', 'Home Inspector', 'Builder', 'Real Estate Agent', 'Other'];
+const RELATIONSHIPS = ['Spouse', 'Partner', 'Business Partner', 'Sibling', 'Parent', 'Child', 'Co-Purchaser', 'Family Member', 'Friend', 'Other'];
+const MEETING_TYPES = ['Builder selection', 'Design centre', 'PDI / Walk-through', 'Lawyer meeting', 'Mortgage', 'Inspection', 'Other'];
+const ROOM_OPTIONS = ['Kitchen', 'Primary Bath', 'Powder Room', 'Bathroom', 'Living Room', 'Dining Room', 'Bedroom', 'Basement', 'Exterior', 'Flooring', 'Lighting', 'Cabinetry', 'Countertops', 'Tile', 'Plumbing Fixtures', 'Hardware', 'Paint', 'Appliances', 'Other'];
+const CATEGORY_ICONS = {
+  'Legal': '⚖️', 'Mortgage': '💰', 'Builder': '🏗️', 'Insurance': '🛡️',
+  'Utilities': '⚡', 'Address': '📮', 'Moving': '📦', 'Closing': '🔑',
+  'Inspection': '🔍', 'Security': '🔒', 'Property Tax': '🏛️',
+  'Communication': '💬', 'Selections': '🎨', 'Construction': '🔨',
+  'PDI': '📝', 'Compliance': '✅', 'Warranty': '🛡️',
+  'Paperwork': '📄', 'Meetings': '📅', 'Other': '📌',
+};
+function categoryIcon(cat) { return CATEGORY_ICONS[cat] || '📌'; }
 const MAX_DOC_BYTES = 1024 * 1024;            // 1 MB per file
 const MAX_TOTAL_DOC_BYTES = 4 * 1024 * 1024;  // 4 MB total per purchase (localStorage budget)
 
@@ -1028,6 +1288,55 @@ function bytesToReadable(b) {
   if (b < 1024*1024) return (b/1024).toFixed(1) + ' KB';
   return (b/(1024*1024)).toFixed(2) + ' MB';
 }
+function parseAmount(s) {
+  if (s == null || s === '') return null;
+  const n = Number(String(s).replace(/[^\d.-]/g, ''));
+  return isNaN(n) ? null : n;
+}
+function fmtCAD(n, { decimals = 0 } = {}) {
+  const num = typeof n === 'number' ? n : parseAmount(n);
+  if (num == null) return '—';
+  return new Intl.NumberFormat('en-CA', {
+    style: 'currency',
+    currency: 'CAD',
+    minimumFractionDigits: decimals,
+    maximumFractionDigits: decimals,
+  }).format(num);
+}
+function isItemResolved(item) {
+  return !!(item.completed || item.notApplicable);
+}
+function isCategoryDone(checklist, category) {
+  const items = (checklist || []).filter(i => i.category === category);
+  return items.length > 0 && items.every(isItemResolved);
+}
+function isAllDone(checklist) {
+  return (checklist || []).length > 0 && (checklist || []).every(isItemResolved);
+}
+function celebrate({ emoji, title, message, big = false }) {
+  const root = document.getElementById('modal-root');
+  root.innerHTML = `
+    <div class="celebrate-overlay" data-close>
+      <div class="celebrate-card">
+        <div class="celebrate-emoji">${emoji}</div>
+        <div class="celebrate-title">${escapeHtml(title)}</div>
+        <div class="celebrate-msg">${escapeHtml(message)}</div>
+        <button class="btn ${big ? 'btn-accent' : 'btn-primary'}" data-close>${big ? '🎉 Awesome' : 'Got it'}</button>
+      </div>
+    </div>`;
+  root.querySelectorAll('[data-close]').forEach(el => el.addEventListener('click', e => {
+    if (e.target.matches('[data-close]')) root.innerHTML = '';
+  }));
+}
+function maybeCelebrate(p, item, wasCategoryDone, wasAllDone) {
+  const nowCatDone = isCategoryDone(p.checklist, item.category);
+  const nowAllDone = isAllDone(p.checklist);
+  if (!wasAllDone && nowAllDone) {
+    celebrate({ emoji: '🎊', title: 'You did it!', message: 'Your entire closing checklist is complete. Time to celebrate.', big: true });
+  } else if (!wasCategoryDone && nowCatDone) {
+    celebrate({ emoji: '🎉', title: 'Well done!', message: `You've finished the "${item.category}" section.` });
+  }
+}
 function substituteLinks(links, purchase) {
   if (!links || !links.length) return [];
   const cityRaw = (purchase && purchase.city ? purchase.city : '').trim();
@@ -1349,11 +1658,11 @@ function renderDashboard() {
   const purchases = userPurchases();
   const today = todayISO();
 
-  // Build reminders: items due in next 14 days OR overdue and incomplete, across all purchases
+  // Build reminders: items due in next 14 days OR overdue and incomplete (not N/A), across all purchases
   const reminders = [];
   purchases.forEach(p => {
     (p.checklist || []).forEach(item => {
-      if (item.completed || !item.dueDate) return;
+      if (item.completed || item.notApplicable || !item.dueDate) return;
       const days = daysBetween(today, item.dueDate);
       if (days <= 14) reminders.push({ purchase: p, item, days });
     });
@@ -1372,7 +1681,7 @@ function renderDashboard() {
     <div class="purchase-grid">
       ${purchases.map(p => {
         const total = (p.checklist || []).length;
-        const done = (p.checklist || []).filter(i => i.completed).length;
+        const done = (p.checklist || []).filter(i => isItemResolved(i)).length;
         const pct = total ? Math.round(done * 100 / total) : 0;
         const daysToClose = p.closingDate ? daysBetween(today, p.closingDate) : null;
         const closeLabel = daysToClose === null ? 'No date set' :
@@ -1463,6 +1772,15 @@ function renderPurchaseForm(isEdit) {
         <a data-nav="/dashboard">Dashboard</a>
         ${isEdit ? `<span class="sep">›</span><a data-nav="/purchase/${id}">${escapeHtml(p.propertyName)}</a><span class="sep">›</span>Edit` : `<span class="sep">›</span>New ${u.role === 'builder' ? 'Project' : 'Property'}`}
       </div>
+      ${!isEdit ? `
+        <div class="welcome-banner">
+          <div class="welcome-emoji">👋</div>
+          <div>
+            <div class="welcome-title">Welcome ${escapeHtml(u.name.split(' ')[0])}, let's get you sorted</div>
+            <div class="welcome-sub">Tell us about your ${u.role === 'builder' ? 'new project' : 'new property'} and we'll build a closing checklist tailored to your dates.</div>
+          </div>
+        </div>
+      ` : ''}
       <div class="page-header">
         <h1>${isEdit ? 'Edit ' + escapeHtml(p.propertyName) : 'New ' + (u.role === 'builder' ? 'Project' : 'Property')}</h1>
         <div class="page-header-actions">
@@ -1516,13 +1834,25 @@ function renderPurchaseForm(isEdit) {
             </div>
           </div>
           <div class="field">
-            <label>Purchase price (optional)</label>
-            <input type="text" name="purchasePrice" value="${escapeAttr(p.purchasePrice)}" placeholder="e.g. $850,000">
+            <label>Purchase price (CAD)</label>
+            <div style="display:flex; align-items:stretch;">
+              <span style="display:inline-flex; align-items:center; padding:0 0.625rem; border:1px solid var(--border-strong); border-right:none; background:var(--bg); border-radius:var(--radius) 0 0 var(--radius); font-weight:600; color:var(--muted);">CA$</span>
+              <input type="text" inputmode="decimal" name="purchasePrice" value="${escapeAttr(p.purchasePrice)}" placeholder="850000" style="border-radius:0 var(--radius) var(--radius) 0;">
+            </div>
+            <div class="field-hint">All amounts are in Canadian Dollars (CAD).</div>
           </div>
           <div class="field">
             <label>Notes</label>
             <textarea name="notes" placeholder="Anything you want to remember about this property...">${escapeHtml(p.notes)}</textarea>
           </div>
+
+          <div class="field" id="cobuyers-section">
+            <label>Co-buyers <span class="text-xs text-muted">(optional)</span></label>
+            <div class="field-hint">Add anyone purchasing this property with you — spouse, partner, sibling, parent, business partner. You can also add or edit these later from the Sharing tab.</div>
+            <div id="cobuyers-list"></div>
+            <button type="button" class="btn btn-secondary btn-sm" data-action="cb-add" style="margin-top:0.5rem;">+ Add co-buyer</button>
+          </div>
+
           ${isEdit ? '' : `
             <div class="field" style="background: var(--info-bg); padding: 0.75rem; border-radius: 6px;">
               <strong>What happens next:</strong> we'll generate a ${u.role === 'builder' ? 'builder' : 'home buyer'} checklist tailored to your closing date with ~${u.role === 'builder' ? BUILDER_CHECKLIST_TEMPLATE.length : BUYER_CHECKLIST_TEMPLATE.length} milestone tasks. You can edit, add, or remove tasks anytime.
@@ -1536,6 +1866,82 @@ function renderPurchaseForm(isEdit) {
       </div>
     </main>
   `;
+
+  // ===== Inline co-buyers state =====
+  const formCoBuyers = isEdit
+    ? (existing.coPurchasers || []).map(c => ({ ...c }))
+    : [];
+
+  function renderCoBuyerRows() {
+    const list = document.getElementById('cobuyers-list');
+    if (!list) return;
+    if (!formCoBuyers.length) {
+      list.innerHTML = `<div class="cobuyer-empty">No co-buyers added. Click "+ Add co-buyer" if someone is purchasing with you.</div>`;
+      return;
+    }
+    list.innerHTML = formCoBuyers.map((cb, idx) => {
+      const rels = (RELATIONSHIPS.includes(cb.relationship) || !cb.relationship) ? RELATIONSHIPS : [cb.relationship, ...RELATIONSHIPS];
+      return `
+        <div class="cobuyer-row">
+          <div class="cobuyer-row-header">
+            <span class="cobuyer-row-label">Co-buyer #${idx + 1}</span>
+            <button type="button" class="btn btn-ghost btn-sm" data-action="cb-remove" data-cb-idx="${idx}">✕ Remove</button>
+          </div>
+          <div class="field-row">
+            <div class="field" style="margin-bottom:0.5rem;">
+              <label class="text-xs">Name <span class="required">*</span></label>
+              <input type="text" data-cb-idx="${idx}" data-cb-field="name" value="${escapeAttr(cb.name || '')}" placeholder="Full name">
+            </div>
+            <div class="field" style="margin-bottom:0.5rem;">
+              <label class="text-xs">Relationship</label>
+              <select data-cb-idx="${idx}" data-cb-field="relationship">${rels.map(r => `<option ${cb.relationship===r?'selected':''}>${escapeHtml(r)}</option>`).join('')}</select>
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field" style="margin-bottom:0.5rem;">
+              <label class="text-xs">Phone</label>
+              <input type="tel" data-cb-idx="${idx}" data-cb-field="phone" value="${escapeAttr(cb.phone || '')}" placeholder="(416) 555-1234">
+            </div>
+            <div class="field" style="margin-bottom:0.5rem;">
+              <label class="text-xs">Email</label>
+              <input type="email" data-cb-idx="${idx}" data-cb-field="email" value="${escapeAttr(cb.email || '')}" placeholder="name@email.com">
+            </div>
+          </div>
+        </div>`;
+    }).join('');
+  }
+  renderCoBuyerRows();
+
+  // Delegated handlers on the co-buyer section
+  const cbSection = document.getElementById('cobuyers-section');
+  cbSection.addEventListener('click', e => {
+    const btn = e.target.closest('[data-action]');
+    if (!btn) return;
+    if (btn.dataset.action === 'cb-add') {
+      e.preventDefault();
+      formCoBuyers.push({ name: '', relationship: 'Spouse', phone: '', email: '', notes: '' });
+      renderCoBuyerRows();
+    } else if (btn.dataset.action === 'cb-remove') {
+      e.preventDefault();
+      formCoBuyers.splice(Number(btn.dataset.cbIdx), 1);
+      renderCoBuyerRows();
+    }
+  });
+  cbSection.addEventListener('input', e => {
+    const idx = e.target.dataset.cbIdx;
+    const field = e.target.dataset.cbField;
+    if (idx == null || !field) return;
+    const cb = formCoBuyers[Number(idx)];
+    if (cb) cb[field] = e.target.value;
+  });
+  cbSection.addEventListener('change', e => {
+    // Catches <select> changes the same way
+    const idx = e.target.dataset.cbIdx;
+    const field = e.target.dataset.cbField;
+    if (idx == null || !field) return;
+    const cb = formCoBuyers[Number(idx)];
+    if (cb) cb[field] = e.target.value;
+  });
 
   document.getElementById('purchase-form').addEventListener('submit', e => {
     e.preventDefault();
@@ -1551,15 +1957,28 @@ function renderPurchaseForm(isEdit) {
       toast('Deposit date must be before closing date.', 'error');
       return;
     }
+    // Validate co-buyers: every row must have a name (otherwise skip empties silently)
+    const cleanedCoBuyers = formCoBuyers
+      .filter(cb => (cb.name || '').trim())
+      .map(cb => ({
+        id: cb.id || uid(),
+        name: (cb.name || '').trim(),
+        relationship: cb.relationship || 'Other',
+        phone: (cb.phone || '').trim(),
+        email: (cb.email || '').trim(),
+        notes: cb.notes || '',
+      }));
+    const skipped = formCoBuyers.length - cleanedCoBuyers.length;
+    if (skipped > 0) toast(`Skipped ${skipped} co-buyer${skipped>1?'s':''} with no name.`, 'warn');
+
     if (isEdit) {
-      // Preserve existing checklist completion; only regenerate dates if they shifted? Keep existing checklist as-is to preserve state.
       const oldClosing = existing.closingDate;
       const oldDeposit = existing.depositDate;
       Object.assign(existing, data, { depositDate });
-      // If dates changed, offer to reschedule template-based dates
       if (oldClosing !== closingDate || oldDeposit !== depositDate) {
         rescheduleChecklist(existing, oldClosing, oldDeposit);
       }
+      existing.coPurchasers = cleanedCoBuyers;
       saveDB(state.db);
       toast('Property updated.', 'success');
       navigate('/purchase/' + existing.id);
@@ -1572,13 +1991,16 @@ function renderPurchaseForm(isEdit) {
         closingDate,
         contacts: [],
         documents: [],
-        coPurchasers: [],
+        coPurchasers: cleanedCoBuyers,
+        meetings: [],
+        selections: [],
         checklist: generateChecklist(u.role, depositDate, closingDate),
         createdAt: new Date().toISOString(),
       };
       state.db.purchases.push(newP);
       saveDB(state.db);
-      toast(`${u.role === 'builder' ? 'Project' : 'Property'} created with ${newP.checklist.length} checklist items.`, 'success');
+      const cbMsg = cleanedCoBuyers.length ? ` and ${cleanedCoBuyers.length} co-buyer${cleanedCoBuyers.length>1?'s':''}` : '';
+      toast(`${u.role === 'builder' ? 'Project' : 'Property'} created with ${newP.checklist.length} checklist items${cbMsg}.`, 'success');
       navigate('/purchase/' + newP.id + '/checklist');
     }
   });
@@ -1608,13 +2030,16 @@ function renderPurchaseDetail() {
   if (!p || p.userId !== u.id) { navigate('/dashboard'); return; }
 
   const total = (p.checklist || []).length;
-  const done = (p.checklist || []).filter(i => i.completed).length;
+  const done = (p.checklist || []).filter(i => isItemResolved(i)).length;
   const today = todayISO();
-  const overdueCount = (p.checklist || []).filter(i => !i.completed && i.dueDate && i.dueDate < today).length;
+  const overdueCount = (p.checklist || []).filter(i => !isItemResolved(i) && i.dueDate && i.dueDate < today).length;
 
   const tabs = [
     { key: 'overview', label: 'Overview' },
     { key: 'checklist', label: 'Checklist', count: `${done}/${total}` },
+    { key: 'calendar', label: '📅 Calendar' },
+    { key: 'meetings', label: '🤝 Meetings', count: (p.meetings || []).length },
+    { key: 'selections', label: '🎨 Selections', count: (p.selections || []).length },
     { key: 'contacts', label: 'Contacts', count: (p.contacts || []).length },
     { key: 'documents', label: 'Documents', count: (p.documents || []).length },
     { key: 'utilities', label: 'Ontario Utilities' },
@@ -1657,6 +2082,9 @@ function renderPurchaseDetail() {
   switch (tab) {
     case 'overview': body.innerHTML = renderOverviewTab(p); break;
     case 'checklist': renderChecklistTab(p); break;
+    case 'calendar': renderCalendarTab(p); break;
+    case 'meetings': renderMeetingsTab(p); break;
+    case 'selections': renderSelectionsTab(p); break;
     case 'contacts': renderContactsTab(p); break;
     case 'documents': renderDocumentsTab(p); break;
     case 'utilities': body.innerHTML = renderUtilitiesTab(); break;
@@ -1668,9 +2096,10 @@ function renderPurchaseDetail() {
 function renderOverviewTab(p) {
   const today = todayISO();
   const total = (p.checklist || []).length;
-  const done = (p.checklist || []).filter(i => i.completed).length;
-  const overdue = (p.checklist || []).filter(i => !i.completed && i.dueDate && i.dueDate < today).length;
-  const dueSoon = (p.checklist || []).filter(i => !i.completed && i.dueDate && daysBetween(today, i.dueDate) >= 0 && daysBetween(today, i.dueDate) <= 14).length;
+  const done = (p.checklist || []).filter(i => isItemResolved(i)).length;
+  const overdue = (p.checklist || []).filter(i => !isItemResolved(i) && i.dueDate && i.dueDate < today).length;
+  const dueSoon = (p.checklist || []).filter(i => !isItemResolved(i) && i.dueDate && daysBetween(today, i.dueDate) >= 0 && daysBetween(today, i.dueDate) <= 14).length;
+  const naCount = (p.checklist || []).filter(i => i.notApplicable).length;
   const pct = total ? Math.round(done * 100 / total) : 0;
   return `
     <div style="display:grid; grid-template-columns: 2fr 1fr; gap: 1rem;" class="overview-grid">
@@ -1684,7 +2113,8 @@ function renderOverviewTab(p) {
           <tr><td style="color:var(--muted); padding:6px 0;">Builder/Seller</td><td>${escapeHtml(p.builderName || '—')}</td></tr>
           <tr><td style="color:var(--muted); padding:6px 0;">Deposit date</td><td>${fmtDate(p.depositDate)}</td></tr>
           <tr><td style="color:var(--muted); padding:6px 0;">Closing date</td><td>${fmtDate(p.closingDate)}</td></tr>
-          <tr><td style="color:var(--muted); padding:6px 0;">Purchase price</td><td>${escapeHtml(p.purchasePrice || '—')}</td></tr>
+          <tr><td style="color:var(--muted); padding:6px 0;">Purchase price</td><td>${p.purchasePrice ? fmtCAD(p.purchasePrice) + ' <span class="text-xs text-muted">CAD</span>' : '—'}</td></tr>
+          ${(p.selections || []).length ? `<tr><td style="color:var(--muted); padding:6px 0;">Selections / upgrades total</td><td>${fmtCAD((p.selections || []).reduce((s,x) => s + (parseAmount(x.cost)||0), 0))} <span class="text-xs text-muted">CAD</span></td></tr>` : ''}
         </table>
         ${p.notes ? `<div style="margin-top:1rem; padding-top:1rem; border-top:1px solid var(--border);"><strong>Notes:</strong><div style="white-space:pre-wrap; margin-top:4px;">${escapeHtml(p.notes)}</div></div>` : ''}
       </div>
@@ -1694,9 +2124,10 @@ function renderOverviewTab(p) {
           <div style="font-size:2rem; font-weight:700; color:var(--primary);">${pct}%</div>
           <div class="text-muted text-sm">${done} of ${total} tasks complete</div>
           <div class="progress-bar mt-1"><div class="progress-fill" style="width:${pct}%"></div></div>
-          <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.5rem; margin-top:1rem;">
+          <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:0.5rem; margin-top:1rem;">
             <div><div class="text-xs text-muted">Overdue</div><div style="font-size:1.25rem; font-weight:700; color:var(--danger);">${overdue}</div></div>
             <div><div class="text-xs text-muted">Due in 14d</div><div style="font-size:1.25rem; font-weight:700; color:var(--warning);">${dueSoon}</div></div>
+            <div><div class="text-xs text-muted">N/A</div><div style="font-size:1.25rem; font-weight:700; color:var(--muted);">${naCount}</div></div>
           </div>
           <button class="btn btn-primary btn-block mt-2" data-nav="/purchase/${p.id}/checklist">Open checklist</button>
         </div>
@@ -1719,10 +2150,11 @@ function renderChecklistTab(p) {
   if (filterCategory !== 'all') items = items.filter(i => i.category === filterCategory);
   if (search) items = items.filter(i => i.title.toLowerCase().includes(search) || (i.description||'').toLowerCase().includes(search));
   items = items.filter(i => {
-    if (filterStatus === 'open') return !i.completed;
+    if (filterStatus === 'open') return !i.completed && !i.notApplicable;
     if (filterStatus === 'done') return i.completed;
-    if (filterStatus === 'overdue') return !i.completed && i.dueDate && i.dueDate < today;
-    if (filterStatus === 'soon') return !i.completed && i.dueDate && daysBetween(today, i.dueDate) >= 0 && daysBetween(today, i.dueDate) <= 14;
+    if (filterStatus === 'overdue') return !i.completed && !i.notApplicable && i.dueDate && i.dueDate < today;
+    if (filterStatus === 'soon') return !i.completed && !i.notApplicable && i.dueDate && daysBetween(today, i.dueDate) >= 0 && daysBetween(today, i.dueDate) <= 14;
+    if (filterStatus === 'na') return i.notApplicable;
     return true;
   });
 
@@ -1746,7 +2178,7 @@ function renderChecklistTab(p) {
       <input type="search" placeholder="Search tasks..." id="ch-search" value="${escapeAttr(search)}" style="flex:1; min-width:180px;">
       <select id="ch-cat">
         <option value="all">All categories</option>
-        ${categories.map(c => `<option value="${escapeAttr(c)}" ${filterCategory===c?'selected':''}>${escapeHtml(c)}</option>`).join('')}
+        ${categories.map(c => `<option value="${escapeAttr(c)}" ${filterCategory===c?'selected':''}>${categoryIcon(c)} ${escapeHtml(c)}</option>`).join('')}
       </select>
       <select id="ch-status">
         <option value="all" ${filterStatus==='all'?'selected':''}>All statuses</option>
@@ -1754,6 +2186,7 @@ function renderChecklistTab(p) {
         <option value="done" ${filterStatus==='done'?'selected':''}>Completed only</option>
         <option value="overdue" ${filterStatus==='overdue'?'selected':''}>Overdue</option>
         <option value="soon" ${filterStatus==='soon'?'selected':''}>Due in 14 days</option>
+        <option value="na" ${filterStatus==='na'?'selected':''}>Not applicable</option>
       </select>
       <button class="btn btn-primary btn-sm" data-action="add-task">+ Add custom task</button>
     </div>
@@ -1761,7 +2194,7 @@ function renderChecklistTab(p) {
       ${Object.keys(grouped).sort().map(cat => `
         <div class="checklist-section">
           <div class="checklist-section-header">
-            <span>${escapeHtml(cat)}</span>
+            <span><span class="cat-icon">${categoryIcon(cat)}</span> ${escapeHtml(cat)}</span>
             <span class="text-sm" style="opacity:0.85;">${grouped[cat].filter(i=>i.completed).length}/${grouped[cat].length}</span>
           </div>
           ${grouped[cat].map(item => renderChecklistItem(p, item)).join('')}
@@ -1790,10 +2223,12 @@ function renderChecklistTab(p) {
 function renderChecklistItem(p, item) {
   const today = todayISO();
   const days = item.dueDate ? daysBetween(today, item.dueDate) : null;
-  const isOverdue = !item.completed && item.dueDate && days < 0;
-  const isSoon = !item.completed && item.dueDate && days >= 0 && days <= 7;
+  const isNA = !!item.notApplicable;
+  const isOverdue = !item.completed && !isNA && item.dueDate && days < 0;
+  const isSoon = !item.completed && !isNA && item.dueDate && days >= 0 && days <= 7;
   let pillClass = '', pillText = '';
-  if (item.completed) { pillClass = 'done'; pillText = 'Done ' + (item.completedAt ? '· ' + fmtDate(item.completedAt.slice(0,10)) : ''); }
+  if (isNA) { pillClass = ''; pillText = ''; }
+  else if (item.completed) { pillClass = 'done'; pillText = 'Done ' + (item.completedAt ? '· ' + fmtDate(item.completedAt.slice(0,10)) : ''); }
   else if (item.dueDate) {
     if (days < 0) { pillClass = 'overdue'; pillText = `Overdue ${Math.abs(days)}d · ${fmtDate(item.dueDate)}`; }
     else if (days === 0) { pillClass = 'soon'; pillText = `Due today · ${fmtDate(item.dueDate)}`; }
@@ -1803,24 +2238,26 @@ function renderChecklistItem(p, item) {
     pillText = 'No due date';
   }
   return `
-    <div class="checklist-item ${item.completed?'completed':''} ${isOverdue?'overdue':''} ${isSoon?'due-soon':''}" data-item="${item.id}">
-      <input type="checkbox" ${item.completed?'checked':''} data-action="toggle-task" data-purchase="${p.id}" data-item="${item.id}">
+    <div class="checklist-item ${item.completed?'completed':''} ${isNA?'not-applicable':''} ${isOverdue?'overdue':''} ${isSoon?'due-soon':''}" data-item="${item.id}">
+      <input type="checkbox" ${item.completed?'checked':''} ${isNA?'disabled':''} data-action="toggle-task" data-purchase="${p.id}" data-item="${item.id}">
       <div class="item-body">
         <div class="item-title">${escapeHtml(item.title)}</div>
         ${item.description ? `<div class="item-desc">${escapeHtml(item.description)}</div>` : ''}
         ${item.notes ? `<div class="item-desc"><em>Notes: ${escapeHtml(item.notes)}</em></div>` : ''}
         <div class="item-meta">
-          <span class="due-pill ${pillClass}">${escapeHtml(pillText)}</span>
-          <span class="category-pill">${escapeHtml(item.category)}</span>
+          ${isNA ? `<span class="na-pill">N/A — DOESN'T APPLY</span>` : (pillText ? `<span class="due-pill ${pillClass}">${escapeHtml(pillText)}</span>` : '')}
+          <span class="category-pill">${categoryIcon(item.category)} ${escapeHtml(item.category)}</span>
           ${item.custom ? `<span class="text-xs text-muted">Custom</span>` : ''}
         </div>
         ${(() => {
+          if (isNA) return '';
           const links = substituteLinks(item.links, p);
           if (!links.length) return '';
           return `<div class="item-links">${links.map(l => `<a class="item-link-chip" href="${escapeAttr(l.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(l.label)} ↗</a>`).join('')}</div>`;
         })()}
       </div>
       <div class="item-actions no-print">
+        <button class="btn btn-ghost btn-sm" data-action="toggle-na" data-purchase="${p.id}" data-item="${item.id}" title="${isNA?'Make this task active again':'Mark this task as not applicable'}">${isNA ? '↩ Restore' : 'N/A'}</button>
         <button class="btn btn-secondary btn-sm" data-action="edit-task" data-purchase="${p.id}" data-item="${item.id}">Edit</button>
         <button class="btn btn-ghost btn-sm" data-action="delete-task" data-purchase="${p.id}" data-item="${item.id}" title="Delete">✕</button>
       </div>
@@ -2014,12 +2451,12 @@ function renderSharingTab(p) {
   const body = document.getElementById('tab-body');
   body.innerHTML = `
     <div class="card">
-      <h3>Co-purchasers, spouse &amp; partners</h3>
+      <h3>Co-buyers, spouse &amp; partners</h3>
       <p class="text-sm text-muted">Add the people involved in this purchase. Their contact info will appear on the printed checklist and on this property.</p>
       <p class="text-sm" style="background: var(--info-bg); padding: 0.6rem; border-radius: 6px;">
         <strong>Live sharing:</strong> Real-time multi-device sharing requires the hosted version. For now, you can <button class="btn btn-ghost btn-sm" style="padding:0;" data-action="export-purchase" data-id="${p.id}">export this property as a file</button> and have your co-purchaser <button class="btn btn-ghost btn-sm" style="padding:0;" data-action="import-data">import it</button> on their copy of the app.
       </p>
-      <button class="btn btn-primary mt-1" data-action="add-copurchaser">+ Add Co-Purchaser / Spouse</button>
+      <button class="btn btn-primary mt-1" data-action="add-copurchaser">+ Add Co-Buyer / Spouse</button>
     </div>
     ${(p.coPurchasers || []).length === 0 ? `
       <div class="empty"><div class="empty-icon">👥</div><h3>No co-purchasers added</h3></div>
@@ -2037,6 +2474,418 @@ function renderSharingTab(p) {
         </div>
       </div>
     `).join('')}
+  `;
+}
+
+/* ---------- Render: MEETINGS TAB ---------- */
+function renderMeetingsTab(p) {
+  const body = document.getElementById('tab-body');
+  const meetings = (p.meetings || []).slice().sort((a, b) => {
+    const da = (a.date || '9999-12-31') + 'T' + (a.time || '23:59');
+    const db = (b.date || '9999-12-31') + 'T' + (b.time || '23:59');
+    return da.localeCompare(db);
+  });
+  const today = todayISO();
+  body.innerHTML = `
+    <div class="page-header" style="margin-bottom:1rem;">
+      <h2 style="margin:0;">🤝 Meetings &amp; appointments</h2>
+      <button class="btn btn-primary" data-action="add-meeting">+ Add meeting</button>
+    </div>
+    <p class="text-sm text-muted">Track builder selection appointments, design centre visits, PDI walk-throughs, lawyer meetings — anything with a date you need to remember.</p>
+    ${meetings.length === 0 ? `
+      <div class="empty">
+        <div class="empty-icon">📅</div>
+        <h3>No meetings yet</h3>
+        <p>Add your first builder selection meeting, design centre visit, or lawyer appointment.</p>
+        <button class="btn btn-primary" data-action="add-meeting">+ Add meeting</button>
+      </div>
+    ` : meetings.map(m => {
+      const past = m.date && m.date < today;
+      return `
+        <div class="meeting-card ${past?'past':''}">
+          <div style="flex:1;">
+            <span class="meeting-type-pill">${escapeHtml(m.type || 'Meeting')}</span>
+            <div style="font-size:1.05rem; font-weight:700; margin-top:0.4rem;">${escapeHtml(m.title)}</div>
+            <div class="meeting-when">${m.date ? fmtDate(m.date) : 'No date'} ${m.time ? '· ' + escapeHtml(m.time) : ''}</div>
+            ${m.location ? `<div class="meeting-meta">📍 ${escapeHtml(m.location)}</div>` : ''}
+            ${m.virtualLink ? `<div class="meeting-meta">🔗 <a href="${escapeAttr(m.virtualLink)}" target="_blank" rel="noopener noreferrer">Virtual link</a></div>` : ''}
+            ${m.attendees ? `<div class="meeting-meta">👥 ${escapeHtml(m.attendees)}</div>` : ''}
+            ${m.agenda ? `<div class="meeting-meta" style="margin-top:6px; white-space:pre-wrap;">${escapeHtml(m.agenda)}</div>` : ''}
+            ${m.notes ? `<div class="meeting-meta" style="margin-top:6px; font-style:italic; white-space:pre-wrap;">Notes: ${escapeHtml(m.notes)}</div>` : ''}
+          </div>
+          <div class="flex gap-1 no-print">
+            <button class="btn btn-secondary btn-sm" data-action="edit-meeting" data-id="${m.id}">Edit</button>
+            <button class="btn btn-ghost btn-sm" data-action="delete-meeting" data-id="${m.id}">✕</button>
+          </div>
+        </div>
+      `;
+    }).join('')}
+  `;
+}
+
+async function openMeetingModal(p, existing) {
+  const m = existing || { title: '', type: 'Builder selection', date: '', time: '', location: '', virtualLink: '', attendees: '', agenda: '', notes: '' };
+  const root = document.getElementById('modal-root');
+  root.innerHTML = `
+    <div class="modal-backdrop" data-close>
+      <div class="modal">
+        <div class="modal-header"><h3>${existing ? 'Edit meeting' : 'Add meeting'}</h3><button class="modal-close" data-close>×</button></div>
+        <div class="modal-body">
+          <form id="meeting-form">
+            <div class="field"><label>Title <span class="required">*</span></label><input type="text" name="title" required value="${escapeAttr(m.title)}" placeholder="e.g. Kitchen cabinet selection"></div>
+            <div class="field"><label>Type</label>
+              <select name="type">${MEETING_TYPES.map(t => `<option ${m.type===t?'selected':''}>${escapeHtml(t)}</option>`).join('')}</select>
+            </div>
+            <div class="field-row">
+              <div class="field"><label>Date</label><input type="date" name="date" value="${escapeAttr(m.date)}"></div>
+              <div class="field"><label>Time</label><input type="time" name="time" value="${escapeAttr(m.time)}"></div>
+            </div>
+            <div class="field"><label>Location</label><input type="text" name="location" value="${escapeAttr(m.location)}" placeholder="e.g. Builder Design Centre, 123 Main St"></div>
+            <div class="field"><label>Virtual link (optional)</label><input type="url" name="virtualLink" value="${escapeAttr(m.virtualLink)}" placeholder="https://..."></div>
+            <div class="field"><label>Attendees</label><input type="text" name="attendees" value="${escapeAttr(m.attendees)}" placeholder="Who is attending"></div>
+            <div class="field"><label>Agenda</label><textarea name="agenda" placeholder="What you plan to cover">${escapeHtml(m.agenda)}</textarea></div>
+            <div class="field"><label>Notes</label><textarea name="notes" placeholder="Decisions made, follow-ups...">${escapeHtml(m.notes)}</textarea></div>
+          </form>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" data-close>Cancel</button>
+          <button class="btn btn-primary" id="meeting-save">${existing ? 'Save' : 'Add meeting'}</button>
+        </div>
+      </div>
+    </div>`;
+  return new Promise(resolve => {
+    document.getElementById('meeting-save').addEventListener('click', () => {
+      const fd = new FormData(document.getElementById('meeting-form'));
+      const data = Object.fromEntries(fd);
+      if (!data.title) { toast('Title is required.', 'error'); return; }
+      if (existing) Object.assign(existing, data);
+      else { p.meetings = p.meetings || []; p.meetings.push({ id: uid(), ...data }); }
+      saveDB(state.db);
+      root.innerHTML = '';
+      resolve(true);
+    });
+    root.querySelectorAll('[data-close]').forEach(el => el.addEventListener('click', e => {
+      if (e.target.matches('[data-close]')) { root.innerHTML = ''; resolve(false); }
+    }));
+  });
+}
+
+/* ---------- Render: SELECTIONS TAB ---------- */
+function renderSelectionsTab(p) {
+  const body = document.getElementById('tab-body');
+  const sels = p.selections || [];
+  const total = sels.reduce((s, x) => s + (parseAmount(x.cost) || 0), 0);
+  const upgrades = sels.filter(s => s.isUpgrade);
+  const upgradeTotal = upgrades.reduce((s, x) => s + (parseAmount(x.cost) || 0), 0);
+
+  // Group totals by room
+  const byRoom = {};
+  sels.forEach(s => { byRoom[s.room || 'Other'] = (byRoom[s.room || 'Other'] || 0) + (parseAmount(s.cost) || 0); });
+  const roomEntries = Object.entries(byRoom).sort((a,b) => b[1] - a[1]).slice(0, 6);
+
+  body.innerHTML = `
+    <div class="page-header" style="margin-bottom:1rem;">
+      <h2 style="margin:0;">🎨 Selections, materials &amp; upgrades</h2>
+      <button class="btn btn-primary" data-action="add-selection">+ Add selection</button>
+    </div>
+    <p class="text-sm text-muted">Track every finish, material, and upgrade you've chosen with the builder. Add photos, costs, and supplier info. All costs are in Canadian Dollars (CAD).</p>
+
+    ${sels.length > 0 ? `
+      <div class="card" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1rem;">
+        <div>
+          <div class="text-xs text-muted" style="text-transform:uppercase; letter-spacing:0.04em;">Items</div>
+          <div style="font-size:1.5rem; font-weight:700; color:var(--primary);">${sels.length}</div>
+        </div>
+        <div>
+          <div class="text-xs text-muted" style="text-transform:uppercase; letter-spacing:0.04em;">Total cost</div>
+          <div style="font-size:1.5rem; font-weight:700; color:var(--primary);">${fmtCAD(total)}</div>
+          <div class="text-xs text-muted">CAD</div>
+        </div>
+        <div>
+          <div class="text-xs text-muted" style="text-transform:uppercase; letter-spacing:0.04em;">Upgrades only</div>
+          <div style="font-size:1.5rem; font-weight:700; color:var(--accent-dark);">${fmtCAD(upgradeTotal)}</div>
+          <div class="text-xs text-muted">${upgrades.length} item${upgrades.length===1?'':'s'}</div>
+        </div>
+        ${roomEntries.length ? `
+          <div style="grid-column: 1 / -1; padding-top: 0.75rem; border-top: 1px solid var(--border);">
+            <div class="text-xs text-muted" style="text-transform:uppercase; letter-spacing:0.04em; margin-bottom:0.4rem;">By room / category</div>
+            <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+              ${roomEntries.map(([room, amt]) => `<span class="category-pill" style="font-size:0.8rem; padding:4px 10px;">${escapeHtml(room)} · <strong>${fmtCAD(amt)}</strong></span>`).join('')}
+            </div>
+          </div>
+        ` : ''}
+      </div>
+    ` : ''}
+
+    ${sels.length === 0 ? `
+      <div class="empty">
+        <div class="empty-icon">🎨</div>
+        <h3>No selections yet</h3>
+        <p>Snap a photo of each selection (e.g. kitchen cabinets, primary bath tile) and label it.</p>
+        <button class="btn btn-primary" data-action="add-selection">+ Add selection</button>
+      </div>
+    ` : `
+      <div class="selection-grid">
+        ${sels.map(s => `
+          <div class="selection-card">
+            ${s.photoDataUrl
+              ? `<img class="selection-photo" src="${escapeAttr(s.photoDataUrl)}" alt="${escapeAttr(s.label)}" data-action="view-selection-photo" data-id="${s.id}">`
+              : `<div class="selection-photo-placeholder">🎨</div>`}
+            <div class="selection-body">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <div class="selection-room">${escapeHtml(s.room || 'Other')}</div>
+                ${s.isUpgrade ? `<span style="background:var(--accent); color:white; font-size:0.65rem; padding:2px 8px; border-radius:10px; font-weight:700; text-transform:uppercase; letter-spacing:0.04em;">Upgrade</span>` : ''}
+              </div>
+              <div class="selection-label">${escapeHtml(s.label)}</div>
+              ${s.cost ? `<div style="font-weight:700; color:var(--primary); font-size:1.05rem;">${fmtCAD(s.cost)} <span class="text-xs text-muted">CAD</span></div>` : ''}
+              ${s.supplier ? `<div class="text-xs text-muted">Supplier: ${escapeHtml(s.supplier)}</div>` : ''}
+              ${s.selectedAt ? `<div class="text-xs text-muted">Selected ${fmtDate(s.selectedAt)}</div>` : ''}
+              ${s.notes ? `<div class="selection-notes">${escapeHtml(s.notes)}</div>` : ''}
+            </div>
+            <div class="selection-actions no-print">
+              <button class="btn btn-secondary btn-sm" data-action="edit-selection" data-id="${s.id}">Edit</button>
+              <button class="btn btn-ghost btn-sm" data-action="delete-selection" data-id="${s.id}">✕</button>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    `}
+  `;
+}
+
+async function openSelectionModal(p, existing) {
+  const s = existing || { label: '', room: 'Kitchen', notes: '', photoDataUrl: '', photoName: '', photoSize: 0, selectedAt: '', cost: '', supplier: '', isUpgrade: false };
+  const root = document.getElementById('modal-root');
+  root.innerHTML = `
+    <div class="modal-backdrop" data-close>
+      <div class="modal">
+        <div class="modal-header"><h3>${existing ? 'Edit selection' : 'Add selection'}</h3><button class="modal-close" data-close>×</button></div>
+        <div class="modal-body">
+          <form id="selection-form">
+            <div class="field"><label>Label <span class="required">*</span></label><input type="text" name="label" required value="${escapeAttr(s.label)}" placeholder="e.g. Kitchen cabinets — shaker style, white oak"></div>
+            <div class="field-row">
+              <div class="field"><label>Room / Category</label>
+                <select name="room">${ROOM_OPTIONS.map(r => `<option ${s.room===r?'selected':''}>${escapeHtml(r)}</option>`).join('')}</select>
+              </div>
+              <div class="field"><label>Selected on</label><input type="date" name="selectedAt" value="${escapeAttr(s.selectedAt)}"></div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label>Cost (CAD)</label>
+                <div style="display:flex; align-items:stretch;">
+                  <span style="display:inline-flex; align-items:center; padding:0 0.625rem; border:1px solid var(--border-strong); border-right:none; background:var(--bg); border-radius:var(--radius) 0 0 var(--radius); font-weight:600; color:var(--muted);">CA$</span>
+                  <input type="text" inputmode="decimal" name="cost" value="${escapeAttr(s.cost)}" placeholder="0.00" style="border-radius:0 var(--radius) var(--radius) 0;">
+                </div>
+              </div>
+              <div class="field"><label>Supplier / Vendor</label><input type="text" name="supplier" value="${escapeAttr(s.supplier)}" placeholder="e.g. Design Centre, ABC Tile Co."></div>
+            </div>
+            <div class="field" style="display:flex; align-items:center; gap:0.5rem;">
+              <input type="checkbox" id="sel-upgrade" name="isUpgrade" ${s.isUpgrade ? 'checked' : ''} style="width:auto;">
+              <label for="sel-upgrade" style="margin:0;">Mark as an <strong>upgrade</strong> (above standard inclusion)</label>
+            </div>
+            <div class="field">
+              <label>Photo</label>
+              ${s.photoDataUrl ? `<img src="${escapeAttr(s.photoDataUrl)}" style="max-width:100%; max-height:180px; border-radius:6px; margin-bottom:0.5rem;">` : ''}
+              <input type="file" id="selection-photo" accept="image/*">
+              <div class="field-hint">Max ~1 MB. Photos are stored in your browser only.</div>
+            </div>
+            <div class="field"><label>Notes (model #, finish code, dimensions, etc.)</label><textarea name="notes">${escapeHtml(s.notes)}</textarea></div>
+          </form>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" data-close>Cancel</button>
+          <button class="btn btn-primary" id="selection-save">${existing ? 'Save' : 'Add selection'}</button>
+        </div>
+      </div>
+    </div>`;
+  return new Promise(resolve => {
+    let stagedPhoto = null;
+    document.getElementById('selection-photo').addEventListener('change', async e => {
+      const f = e.target.files[0];
+      if (!f) return;
+      if (f.size > MAX_DOC_BYTES) { toast(`Photo exceeds ${bytesToReadable(MAX_DOC_BYTES)} limit.`, 'error'); e.target.value = ''; return; }
+      try {
+        stagedPhoto = { dataUrl: await fileToDataUrl(f), name: f.name, size: f.size };
+        toast('Photo ready — click Save to apply.', 'success', 2000);
+      } catch (err) { toast('Failed to read photo.', 'error'); }
+    });
+    document.getElementById('selection-save').addEventListener('click', () => {
+      const fd = new FormData(document.getElementById('selection-form'));
+      const data = Object.fromEntries(fd);
+      if (!data.label) { toast('Label is required.', 'error'); return; }
+      const merged = { ...data, isUpgrade: fd.get('isUpgrade') === 'on' };
+      // Normalize cost: strip currency symbols/commas
+      if (merged.cost) {
+        const n = parseAmount(merged.cost);
+        merged.cost = n == null ? '' : String(n);
+      }
+      if (stagedPhoto) {
+        merged.photoDataUrl = stagedPhoto.dataUrl;
+        merged.photoName = stagedPhoto.name;
+        merged.photoSize = stagedPhoto.size;
+      }
+      if (existing) Object.assign(existing, merged);
+      else { p.selections = p.selections || []; p.selections.push({ id: uid(), ...merged }); }
+      if (!saveDB(state.db)) return;
+      root.innerHTML = '';
+      resolve(true);
+    });
+    root.querySelectorAll('[data-close]').forEach(el => el.addEventListener('click', e => {
+      if (e.target.matches('[data-close]')) { root.innerHTML = ''; resolve(false); }
+    }));
+  });
+}
+
+function openLightbox(src) {
+  const root = document.getElementById('modal-root');
+  root.innerHTML = `<div class="lightbox-backdrop" data-close><img class="lightbox-img" src="${escapeAttr(src)}"></div>`;
+  root.querySelector('[data-close]').addEventListener('click', () => { root.innerHTML = ''; });
+}
+
+/* ---------- Render: CALENDAR TAB ---------- */
+function renderCalendarTab(p) {
+  const body = document.getElementById('tab-body');
+  const today = new Date(); today.setHours(0,0,0,0);
+  const todayIsoStr = today.toISOString().slice(0, 10);
+
+  // Determine displayed month from query (?ym=YYYY-MM) or today
+  let ymQuery = state.route.query.ym;
+  let viewYear, viewMonth;
+  if (ymQuery && /^\d{4}-\d{2}$/.test(ymQuery)) {
+    [viewYear, viewMonth] = ymQuery.split('-').map(Number); viewMonth--;
+  } else {
+    viewYear = today.getFullYear(); viewMonth = today.getMonth();
+  }
+  const selectedDay = state.route.query.day || todayIsoStr;
+
+  const monthNames = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  const firstOfMonth = new Date(viewYear, viewMonth, 1);
+  const startDayOfWeek = firstOfMonth.getDay();
+  const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
+  const daysInPrevMonth = new Date(viewYear, viewMonth, 0).getDate();
+
+  // Build event index: dateISO -> array of events
+  const events = {};
+  const addEvent = (iso, ev) => { (events[iso] = events[iso] || []).push(ev); };
+
+  (p.checklist || []).forEach(item => {
+    if (!item.dueDate) return;
+    if (item.notApplicable) return;
+    const overdue = !item.completed && item.dueDate < todayIsoStr;
+    addEvent(item.dueDate, {
+      kind: item.completed ? 'checklist-done' : (overdue ? 'overdue' : 'checklist'),
+      icon: categoryIcon(item.category),
+      title: item.title,
+      detail: item.description,
+      category: item.category,
+      completed: item.completed,
+    });
+  });
+  (p.meetings || []).forEach(m => {
+    if (!m.date) return;
+    addEvent(m.date, {
+      kind: 'meeting',
+      icon: '🤝',
+      title: m.title,
+      detail: `${m.type || 'Meeting'}${m.time ? ' at ' + m.time : ''}${m.location ? ' — ' + m.location : ''}`,
+    });
+  });
+  if (p.closingDate) {
+    addEvent(p.closingDate, { kind: 'closing', icon: '🔑', title: 'CLOSING DAY', detail: 'Pick up keys, meter readings, walk-through.' });
+  }
+
+  // Build grid cells — always 6 rows (42 cells) so calendar height is consistent
+  const cells = [];
+  for (let i = startDayOfWeek - 1; i >= 0; i--) {
+    cells.push({ muted: true, day: daysInPrevMonth - i, year: viewYear, month: viewMonth - 1 });
+  }
+  for (let d = 1; d <= daysInMonth; d++) {
+    cells.push({ muted: false, day: d, year: viewYear, month: viewMonth });
+  }
+  let trailingDay = 1;
+  while (cells.length < 42) {
+    cells.push({ muted: true, day: trailingDay++, year: viewYear, month: viewMonth + 1 });
+  }
+
+  function isoFor(cell) {
+    const dt = new Date(cell.year, cell.month, cell.day);
+    return dt.toISOString().slice(0, 10);
+  }
+
+  const prevYm = (() => {
+    let y = viewYear, m = viewMonth - 1;
+    if (m < 0) { m = 11; y--; }
+    return `${y}-${String(m+1).padStart(2,'0')}`;
+  })();
+  const nextYm = (() => {
+    let y = viewYear, m = viewMonth + 1;
+    if (m > 11) { m = 0; y++; }
+    return `${y}-${String(m+1).padStart(2,'0')}`;
+  })();
+  const todayYm = `${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,'0')}`;
+
+  const navHash = (ym, day) => {
+    const params = new URLSearchParams();
+    if (ym) params.set('ym', ym);
+    if (day) params.set('day', day);
+    return `/purchase/${p.id}/calendar${params.toString() ? '?' + params.toString() : ''}`;
+  };
+
+  body.innerHTML = `
+    <div class="calendar-wrap">
+      <div class="calendar-header">
+        <div class="calendar-title">${monthNames[viewMonth]} ${viewYear}</div>
+        <div class="calendar-nav">
+          <button class="btn btn-secondary btn-sm" data-nav="${navHash(prevYm, '')}">‹ Prev</button>
+          <button class="btn btn-secondary btn-sm" data-nav="${navHash(todayYm, todayIsoStr)}">Today</button>
+          <button class="btn btn-secondary btn-sm" data-nav="${navHash(nextYm, '')}">Next ›</button>
+        </div>
+      </div>
+      <div class="calendar-legend">
+        <span class="legend-item"><span class="legend-dot" style="background:var(--success);"></span> Checklist task</span>
+        <span class="legend-item"><span class="legend-dot" style="background:var(--accent-dark);"></span> Meeting</span>
+        <span class="legend-item"><span class="legend-dot" style="background:var(--accent);"></span> Closing day</span>
+        <span class="legend-item"><span class="legend-dot" style="background:var(--danger);"></span> Overdue</span>
+      </div>
+      <div class="calendar-grid">
+        ${['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(d => `<div class="calendar-dow">${d}</div>`).join('')}
+        ${cells.map(cell => {
+          const iso = isoFor(cell);
+          const dayEvents = events[iso] || [];
+          const isToday = iso === todayIsoStr;
+          const isClosing = iso === p.closingDate;
+          const isSelected = iso === selectedDay;
+          const classes = ['calendar-day'];
+          if (cell.muted) classes.push('muted');
+          if (isToday) classes.push('today');
+          if (isClosing) classes.push('closing');
+          if (isSelected && !cell.muted) classes.push('selected');
+          const visible = dayEvents.slice(0, 3);
+          const more = dayEvents.length - visible.length;
+          return `
+            <div class="${classes.join(' ')}" ${!cell.muted ? `data-nav="${navHash(`${viewYear}-${String(viewMonth+1).padStart(2,'0')}`, iso)}"` : ''}>
+              <div class="day-num ${isToday?'today-num':''}">${cell.day}</div>
+              <div class="day-events">
+                ${visible.map(ev => `<div class="day-event ${ev.kind === 'meeting' ? 'meeting' : ev.kind === 'closing' ? 'closing' : ev.kind === 'overdue' ? 'overdue' : 'checklist'}">${ev.icon} ${escapeHtml(ev.title)}</div>`).join('')}
+                ${more > 0 ? `<div class="day-more">+ ${more} more</div>` : ''}
+              </div>
+            </div>
+          `;
+        }).join('')}
+      </div>
+      <div class="calendar-details">
+        <h4>${fmtDate(selectedDay)}</h4>
+        ${(events[selectedDay] && events[selectedDay].length) ? events[selectedDay].map(ev => `
+          <div class="detail-event">
+            <div class="detail-event-icon">${ev.icon}</div>
+            <div style="flex:1;">
+              <div style="font-weight:600;">${escapeHtml(ev.title)}</div>
+              ${ev.detail ? `<div class="text-sm text-muted">${escapeHtml(ev.detail)}</div>` : ''}
+            </div>
+          </div>
+        `).join('') : '<p class="text-muted text-sm">Nothing scheduled.</p>'}
+      </div>
+    </div>
   `;
 }
 
@@ -2071,6 +2920,8 @@ function renderPrintView() {
           <tr><td style="color:var(--muted); padding:4px 0;">Builder/Seller</td><td>${escapeHtml(p.builderName || '—')}</td></tr>
           <tr><td style="color:var(--muted); padding:4px 0;">Deposit date</td><td>${fmtDate(p.depositDate)}</td></tr>
           <tr><td style="color:var(--muted); padding:4px 0;">Closing date</td><td><strong>${fmtDate(p.closingDate)}</strong></td></tr>
+          ${p.purchasePrice ? `<tr><td style="color:var(--muted); padding:4px 0;">Purchase price</td><td>${fmtCAD(p.purchasePrice)} CAD</td></tr>` : ''}
+          ${(p.selections || []).length ? `<tr><td style="color:var(--muted); padding:4px 0;">Selections total</td><td>${fmtCAD((p.selections || []).reduce((s,x) => s + (parseAmount(x.cost)||0), 0))} CAD</td></tr>` : ''}
           <tr><td style="color:var(--muted); padding:4px 0;">Owner</td><td>${escapeHtml(u.name)} (${escapeHtml(u.email)})</td></tr>
           <tr><td style="color:var(--muted); padding:4px 0;">Printed</td><td>${fmtDate(today)}</td></tr>
         </table>
@@ -2094,6 +2945,30 @@ function renderPrintView() {
             </tbody>
           </table>
         ` : ''}
+
+        ${(p.meetings || []).length ? `
+          <h3>Meetings &amp; appointments</h3>
+          <table style="width:100%; font-size:0.9rem; border-collapse:collapse; margin-bottom:1rem;">
+            <thead><tr style="background:#f0ece2;"><th style="text-align:left; padding:6px; width:90px;">Date</th><th style="text-align:left; padding:6px; width:60px;">Time</th><th style="text-align:left; padding:6px;">Title</th><th style="text-align:left; padding:6px;">Type</th><th style="text-align:left; padding:6px;">Location</th></tr></thead>
+            <tbody>
+            ${(p.meetings).slice().sort((a,b)=>(a.date||'').localeCompare(b.date||'')).map(m => `<tr style="border-top:1px solid #ddd;"><td style="padding:6px;">${m.date?fmtDate(m.date):'—'}</td><td style="padding:6px;">${escapeHtml(m.time||'—')}</td><td style="padding:6px;">${escapeHtml(m.title)}${m.agenda?`<div style="color:#555; font-size:0.8rem;">${escapeHtml(m.agenda)}</div>`:''}</td><td style="padding:6px;">${escapeHtml(m.type||'—')}</td><td style="padding:6px;">${escapeHtml(m.location||'—')}</td></tr>`).join('')}
+            </tbody>
+          </table>
+        ` : ''}
+
+        ${(p.selections || []).length ? (() => {
+          const selTotal = (p.selections).reduce((sum,x)=>sum+(parseAmount(x.cost)||0),0);
+          return `
+          <h3>Selections, materials &amp; upgrades</h3>
+          <table style="width:100%; font-size:0.9rem; border-collapse:collapse; margin-bottom:0.5rem;">
+            <thead><tr style="background:#f0ece2;"><th style="text-align:left; padding:6px;">Room</th><th style="text-align:left; padding:6px;">Selection</th><th style="text-align:left; padding:6px;">Supplier</th><th style="text-align:left; padding:6px;">Type</th><th style="text-align:right; padding:6px;">Cost (CAD)</th><th style="text-align:left; padding:6px;">Selected</th></tr></thead>
+            <tbody>
+            ${(p.selections).map(s => `<tr style="border-top:1px solid #ddd;"><td style="padding:6px;">${escapeHtml(s.room||'—')}</td><td style="padding:6px;"><strong>${escapeHtml(s.label)}</strong>${s.notes?`<div style="color:#555; font-size:0.8rem;">${escapeHtml(s.notes)}</div>`:''}</td><td style="padding:6px;">${escapeHtml(s.supplier||'—')}</td><td style="padding:6px;">${s.isUpgrade?'Upgrade':'Standard'}</td><td style="padding:6px; text-align:right;">${s.cost?fmtCAD(s.cost):'—'}</td><td style="padding:6px;">${s.selectedAt?fmtDate(s.selectedAt):'—'}</td></tr>`).join('')}
+            <tr style="border-top:2px solid #999; background:#f8f4e7; font-weight:700;"><td colspan="4" style="padding:6px;">Total</td><td style="padding:6px; text-align:right;">${fmtCAD(selTotal)} CAD</td><td></td></tr>
+            </tbody>
+          </table>
+          <p class="text-xs text-muted">Photos of selections are stored in the app — open the Selections tab to view them.</p>
+        `; })() : ''}
 
         <h3 style="margin-top:1.5rem;">Closing Checklist</h3>
         ${Object.keys(grouped).sort().map(cat => `
@@ -2173,16 +3048,18 @@ async function openContactModal(p, existing) {
 
 async function openCopurchaserModal(p, existing) {
   const cp = existing || { name: '', relationship: 'Spouse', phone: '', email: '', notes: '' };
+  // Ensure existing relationship value is in the dropdown even if not in current RELATIONSHIPS list
+  const rels = RELATIONSHIPS.includes(cp.relationship) || !cp.relationship ? RELATIONSHIPS : [cp.relationship, ...RELATIONSHIPS];
   const root = document.getElementById('modal-root');
   root.innerHTML = `
     <div class="modal-backdrop" data-close>
       <div class="modal">
-        <div class="modal-header"><h3>${existing ? 'Edit' : 'Add'} Co-Purchaser</h3><button class="modal-close" data-close>×</button></div>
+        <div class="modal-header"><h3>${existing ? 'Edit' : 'Add'} Co-Buyer</h3><button class="modal-close" data-close>×</button></div>
         <div class="modal-body">
           <form id="cp-form">
             <div class="field"><label>Name <span class="required">*</span></label><input type="text" name="name" required value="${escapeAttr(cp.name)}"></div>
             <div class="field"><label>Relationship <span class="required">*</span></label>
-              <select name="relationship" required>${RELATIONSHIPS.map(r => `<option ${cp.relationship===r?'selected':''}>${escapeHtml(r)}</option>`).join('')}</select>
+              <select name="relationship" required>${rels.map(r => `<option ${cp.relationship===r?'selected':''}>${escapeHtml(r)}</option>`).join('')}</select>
             </div>
             <div class="field-row">
               <div class="field"><label>Phone</label><input type="tel" name="phone" value="${escapeAttr(cp.phone)}"></div>
@@ -2298,6 +3175,8 @@ async function importDataFlow() {
         np.contacts = (np.contacts || []).map(c => ({ ...c, id: uid() }));
         np.documents = (np.documents || []).map(d => ({ ...d, id: uid() }));
         np.coPurchasers = (np.coPurchasers || []).map(c => ({ ...c, id: uid() }));
+        np.meetings = (np.meetings || []).map(m => ({ ...m, id: uid() }));
+        np.selections = (np.selections || []).map(s => ({ ...s, id: uid() }));
         state.db.purchases.push(np);
         added++;
       };
@@ -2366,14 +3245,22 @@ document.addEventListener('click', async e => {
   if (!p) return;
 
   if (action === 'toggle-task') {
-    const itemId = actionEl.dataset.item;
-    const item = p.checklist.find(i => i.id === itemId);
+    // Handled by the 'change' listener below to avoid double-firing.
+    return;
+  }
+  if (action === 'toggle-na') {
+    const item = p.checklist.find(i => i.id === actionEl.dataset.item);
     if (!item) return;
-    item.completed = actionEl.checked;
-    item.completedAt = item.completed ? new Date().toISOString() : null;
+    const wasCatDone = isCategoryDone(p.checklist, item.category);
+    const wasAllDone = isAllDone(p.checklist);
+    item.notApplicable = !item.notApplicable;
+    if (item.notApplicable) {
+      item.completed = false;
+      item.completedAt = null;
+    }
     saveDB(state.db);
-    // Soft re-render the checklist tab so visuals update without losing scroll
     renderChecklistTab(p);
+    if (item.notApplicable) maybeCelebrate(p, item, wasCatDone, wasAllDone);
     return;
   }
   if (action === 'edit-task') {
@@ -2437,6 +3324,51 @@ document.addEventListener('click', async e => {
     }
     return;
   }
+  if (action === 'add-meeting') {
+    if (await openMeetingModal(p, null)) renderMeetingsTab(p);
+    return;
+  }
+  if (action === 'edit-meeting') {
+    const m = (p.meetings || []).find(x => x.id === actionEl.dataset.id);
+    if (m && await openMeetingModal(p, m)) renderMeetingsTab(p);
+    return;
+  }
+  if (action === 'delete-meeting') {
+    const m = (p.meetings || []).find(x => x.id === actionEl.dataset.id);
+    if (!m) return;
+    const ok = await confirmDialog(`Delete meeting "${m.title}"?`, { confirmText: 'Delete', danger: true });
+    if (ok !== null) {
+      p.meetings = p.meetings.filter(x => x.id !== m.id);
+      saveDB(state.db);
+      renderMeetingsTab(p);
+    }
+    return;
+  }
+  if (action === 'add-selection') {
+    if (await openSelectionModal(p, null)) renderSelectionsTab(p);
+    return;
+  }
+  if (action === 'edit-selection') {
+    const s = (p.selections || []).find(x => x.id === actionEl.dataset.id);
+    if (s && await openSelectionModal(p, s)) renderSelectionsTab(p);
+    return;
+  }
+  if (action === 'delete-selection') {
+    const s = (p.selections || []).find(x => x.id === actionEl.dataset.id);
+    if (!s) return;
+    const ok = await confirmDialog(`Delete selection "${s.label}"?`, { confirmText: 'Delete', danger: true });
+    if (ok !== null) {
+      p.selections = p.selections.filter(x => x.id !== s.id);
+      saveDB(state.db);
+      renderSelectionsTab(p);
+    }
+    return;
+  }
+  if (action === 'view-selection-photo') {
+    const s = (p.selections || []).find(x => x.id === actionEl.dataset.id);
+    if (s && s.photoDataUrl) openLightbox(s.photoDataUrl);
+    return;
+  }
   if (action === 'download-doc') {
     const d = (p.documents || []).find(x => x.id === actionEl.dataset.id);
     if (!d) return;
@@ -2475,11 +3407,14 @@ document.addEventListener('change', e => {
     if (!p || p.userId !== u.id) return;
     const item = p.checklist.find(i => i.id === e.target.dataset.item);
     if (!item) return;
+    const wasCatDone = isCategoryDone(p.checklist, item.category);
+    const wasAllDone = isAllDone(p.checklist);
     item.completed = e.target.checked;
     item.completedAt = item.completed ? new Date().toISOString() : null;
+    if (item.completed) item.notApplicable = false;
     saveDB(state.db);
-    // Visual update
     renderChecklistTab(p);
+    if (item.completed) maybeCelebrate(p, item, wasCatDone, wasAllDone);
   }
 });
 
