@@ -1,0 +1,2511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ClosingCompass — Ontario Home Closing Checklist</title>
+<style>
+  :root {
+    --primary: #1e3a5f;
+    --primary-dark: #142a47;
+    --primary-light: #2c5282;
+    --accent: #c8924a;
+    --accent-dark: #a8762e;
+    --bg: #f7f5f0;
+    --card: #ffffff;
+    --text: #1f2933;
+    --muted: #6b7280;
+    --border: #e5e0d6;
+    --border-strong: #c9c2b3;
+    --success: #2f7a4d;
+    --success-bg: #e6f3ec;
+    --warning: #b86e00;
+    --warning-bg: #fff3e0;
+    --danger: #b91c1c;
+    --danger-bg: #fde8e8;
+    --info: #1e40af;
+    --info-bg: #e0e7ff;
+    --shadow-sm: 0 1px 2px rgba(0,0,0,0.04);
+    --shadow: 0 2px 6px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+    --shadow-lg: 0 10px 30px rgba(0,0,0,0.1), 0 2px 6px rgba(0,0,0,0.04);
+    --radius: 8px;
+    --radius-lg: 12px;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4 { margin: 0 0 0.5em 0; font-weight: 600; color: var(--primary); }
+  h1 { font-size: 1.875rem; }
+  h2 { font-size: 1.5rem; }
+  h3 { font-size: 1.125rem; }
+  h4 { font-size: 1rem; }
+  p { margin: 0 0 1em 0; }
+  a { color: var(--primary-light); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  /* Layout */
+  .app { min-height: 100vh; display: flex; flex-direction: column; }
+  .header {
+    background: var(--primary);
+    color: white;
+    padding: 0.875rem 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: var(--shadow);
+    flex-shrink: 0;
+  }
+  .header .brand { display: flex; align-items: center; gap: 0.625rem; cursor: pointer; }
+  .header .brand-mark {
+    width: 32px; height: 32px;
+    background: var(--accent);
+    border-radius: 6px;
+    display: grid; place-items: center;
+    color: var(--primary-dark);
+    font-weight: 700;
+  }
+  .header .brand-name { font-size: 1.125rem; font-weight: 600; letter-spacing: 0.01em; }
+  .header .brand-name span { color: var(--accent); }
+  .header-right { display: flex; align-items: center; gap: 1rem; }
+  .header-user { font-size: 0.875rem; opacity: 0.85; }
+  .header-user strong { font-weight: 600; opacity: 1; }
+  .header-role {
+    display: inline-block;
+    padding: 2px 8px;
+    background: rgba(200, 146, 74, 0.25);
+    color: var(--accent);
+    border-radius: 4px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-left: 6px;
+  }
+  .main { flex: 1; padding: 1.5rem; max-width: 1200px; width: 100%; margin: 0 auto; }
+
+  /* Auth */
+  .auth-wrap {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 2rem 1rem;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+  }
+  .auth-card {
+    width: 100%;
+    max-width: 460px;
+    background: var(--card);
+    border-radius: var(--radius-lg);
+    padding: 2rem;
+    box-shadow: var(--shadow-lg);
+  }
+  .auth-card h1 { text-align: center; margin-bottom: 0.25rem; }
+  .auth-tag { text-align: center; color: var(--muted); margin-bottom: 1.5rem; font-size: 0.875rem; }
+  .auth-tabs { display: flex; gap: 0.5rem; margin-bottom: 1.5rem; border-bottom: 1px solid var(--border); }
+  .auth-tab {
+    flex: 1; padding: 0.625rem; text-align: center;
+    background: none; border: none; cursor: pointer;
+    color: var(--muted); font-weight: 600; font-size: 0.95rem;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+  }
+  .auth-tab.active { color: var(--primary); border-bottom-color: var(--accent); }
+  .auth-disclaimer {
+    margin-top: 1rem;
+    padding: 0.75rem;
+    background: var(--info-bg);
+    border-left: 3px solid var(--info);
+    border-radius: 4px;
+    font-size: 0.8rem;
+    color: var(--text);
+  }
+
+  /* Forms */
+  .field { margin-bottom: 1rem; }
+  .field label { display: block; margin-bottom: 0.375rem; font-weight: 500; font-size: 0.875rem; color: var(--text); }
+  .field label .required { color: var(--danger); }
+  .field input, .field select, .field textarea {
+    width: 100%;
+    padding: 0.625rem 0.75rem;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius);
+    font-size: 0.95rem;
+    font-family: inherit;
+    background: white;
+    color: var(--text);
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  .field input:focus, .field select:focus, .field textarea:focus {
+    outline: none;
+    border-color: var(--primary-light);
+    box-shadow: 0 0 0 3px rgba(44, 82, 130, 0.15);
+  }
+  .field textarea { resize: vertical; min-height: 80px; }
+  .field-hint { font-size: 0.8rem; color: var(--muted); margin-top: 0.25rem; }
+  .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  @media (max-width: 600px) { .field-row { grid-template-columns: 1fr; } }
+  .field-error { color: var(--danger); font-size: 0.85rem; margin-top: 0.25rem; }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    padding: 0.625rem 1.125rem;
+    border-radius: var(--radius);
+    border: 1px solid transparent;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    transition: background 0.15s, border-color 0.15s, color 0.15s, transform 0.05s;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .btn:active { transform: translateY(1px); }
+  .btn-primary { background: var(--primary); color: white; }
+  .btn-primary:hover { background: var(--primary-dark); }
+  .btn-accent { background: var(--accent); color: var(--primary-dark); }
+  .btn-accent:hover { background: var(--accent-dark); color: white; }
+  .btn-secondary { background: white; color: var(--primary); border-color: var(--border-strong); }
+  .btn-secondary:hover { background: var(--bg); border-color: var(--primary-light); }
+  .btn-danger { background: var(--danger); color: white; }
+  .btn-danger:hover { background: #8e1414; }
+  .btn-ghost { background: transparent; color: var(--primary); }
+  .btn-ghost:hover { background: rgba(0,0,0,0.04); }
+  .btn-sm { padding: 0.375rem 0.75rem; font-size: 0.825rem; }
+  .btn-block { width: 100%; }
+  .btn-icon { padding: 0.4rem; }
+
+  /* Cards */
+  .card {
+    background: var(--card);
+    border-radius: var(--radius-lg);
+    padding: 1.25rem;
+    box-shadow: var(--shadow);
+    margin-bottom: 1rem;
+  }
+  .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 1rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .card-header h2, .card-header h3 { margin: 0; }
+  .card-header-actions { display: flex; gap: 0.5rem; }
+
+  /* Page header */
+  .page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  .page-header h1 { margin: 0; }
+  .page-header-actions { display: flex; gap: 0.625rem; flex-wrap: wrap; }
+  .breadcrumb {
+    margin-bottom: 0.75rem;
+    font-size: 0.875rem;
+    color: var(--muted);
+  }
+  .breadcrumb a { color: var(--muted); }
+  .breadcrumb a:hover { color: var(--primary); }
+  .breadcrumb .sep { margin: 0 0.5rem; color: var(--border-strong); }
+
+  /* Purchase grid (dashboard) */
+  .purchase-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1rem;
+  }
+  .purchase-card {
+    background: var(--card);
+    border-radius: var(--radius-lg);
+    padding: 1.25rem;
+    box-shadow: var(--shadow);
+    cursor: pointer;
+    transition: transform 0.1s, box-shadow 0.15s;
+    border: 1px solid transparent;
+  }
+  .purchase-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); border-color: var(--accent); }
+  .purchase-card-top { display: flex; justify-content: space-between; align-items: flex-start; }
+  .purchase-card h3 { font-size: 1.05rem; margin-bottom: 0.25rem; }
+  .purchase-card .addr { color: var(--muted); font-size: 0.875rem; margin-bottom: 0.75rem; }
+  .purchase-card .meta { display: flex; gap: 0.75rem; flex-wrap: wrap; font-size: 0.8rem; margin-bottom: 0.75rem; }
+  .purchase-card .meta-item { display: flex; flex-direction: column; }
+  .purchase-card .meta-label { color: var(--muted); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.04em; }
+  .purchase-card .meta-val { font-weight: 600; }
+  .purchase-card .progress { margin-top: 0.5rem; }
+  .progress-bar { height: 6px; background: var(--border); border-radius: 3px; overflow: hidden; }
+  .progress-fill { height: 100%; background: var(--success); transition: width 0.3s; }
+  .progress-text { font-size: 0.75rem; color: var(--muted); margin-top: 4px; display: flex; justify-content: space-between; }
+
+  /* Tabs */
+  .tabs {
+    display: flex;
+    gap: 0.25rem;
+    border-bottom: 2px solid var(--border);
+    margin-bottom: 1.5rem;
+    overflow-x: auto;
+    flex-wrap: wrap;
+  }
+  .tab {
+    padding: 0.625rem 1rem;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--muted);
+    font-size: 0.9rem;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -2px;
+    font-family: inherit;
+    white-space: nowrap;
+  }
+  .tab:hover { color: var(--primary); }
+  .tab.active { color: var(--primary); border-bottom-color: var(--accent); }
+  .tab .count {
+    display: inline-block;
+    background: var(--border);
+    color: var(--text);
+    font-size: 0.7rem;
+    padding: 1px 6px;
+    border-radius: 8px;
+    margin-left: 4px;
+    font-weight: 600;
+  }
+  .tab.active .count { background: var(--accent); color: var(--primary-dark); }
+
+  /* Checklist */
+  .checklist-controls {
+    display: flex;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .checklist-controls select, .checklist-controls input {
+    padding: 0.5rem 0.625rem;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius);
+    font-size: 0.875rem;
+    font-family: inherit;
+    background: white;
+  }
+  .checklist-section { margin-bottom: 1.5rem; }
+  .checklist-section-header {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 0.5rem;
+    padding: 0.5rem 0.75rem;
+    background: var(--primary);
+    color: white;
+    border-radius: var(--radius);
+    font-weight: 600;
+  }
+  .checklist-item {
+    display: flex;
+    gap: 0.75rem;
+    padding: 0.875rem;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 0.5rem;
+    transition: background 0.15s;
+  }
+  .checklist-item:hover { background: #fafaf7; }
+  .checklist-item.completed { background: var(--success-bg); border-color: #b8d8c2; }
+  .checklist-item.completed .item-title { text-decoration: line-through; color: var(--muted); }
+  .checklist-item.overdue { border-left: 4px solid var(--danger); }
+  .checklist-item.due-soon { border-left: 4px solid var(--warning); }
+  .checklist-item input[type="checkbox"] {
+    width: 20px; height: 20px;
+    margin-top: 2px;
+    cursor: pointer;
+    accent-color: var(--success);
+    flex-shrink: 0;
+  }
+  .item-body { flex: 1; min-width: 0; }
+  .item-title { font-weight: 600; color: var(--text); margin-bottom: 2px; }
+  .item-desc { font-size: 0.85rem; color: var(--muted); margin-bottom: 4px; }
+  .item-meta { display: flex; gap: 0.75rem; font-size: 0.75rem; flex-wrap: wrap; align-items: center; }
+  .item-actions { display: flex; gap: 0.25rem; flex-shrink: 0; }
+  .due-pill {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    background: var(--info-bg);
+    color: var(--info);
+  }
+  .due-pill.overdue { background: var(--danger-bg); color: var(--danger); }
+  .due-pill.soon { background: var(--warning-bg); color: var(--warning); }
+  .due-pill.done { background: var(--success-bg); color: var(--success); }
+  .category-pill {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    background: var(--border);
+    color: var(--text);
+  }
+  .item-links { display: flex; gap: 0.35rem; flex-wrap: wrap; margin-top: 6px; }
+  .item-link-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 3px 9px;
+    background: #eef2ff;
+    color: var(--info);
+    border-radius: 10px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-decoration: none;
+    border: 1px solid #c7d2fe;
+    transition: background 0.15s, color 0.15s;
+  }
+  .item-link-chip:hover { background: var(--info); color: white; text-decoration: none; }
+
+  /* Reminders banner */
+  .reminders-banner {
+    background: linear-gradient(90deg, var(--warning-bg) 0%, #fef9ef 100%);
+    border: 1px solid #f3c878;
+    border-left: 4px solid var(--warning);
+    border-radius: var(--radius-lg);
+    padding: 1rem 1.25rem;
+    margin-bottom: 1.5rem;
+  }
+  .reminders-banner h3 { color: var(--warning); margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.4rem;}
+  .reminder-list { list-style: none; padding: 0; margin: 0; }
+  .reminder-list li {
+    padding: 0.4rem 0;
+    border-bottom: 1px dashed #f3c878;
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    font-size: 0.875rem;
+  }
+  .reminder-list li:last-child { border-bottom: none; }
+  .reminder-list a { font-weight: 600; }
+
+  /* Contacts */
+  .contact-card {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 0.875rem;
+    margin-bottom: 0.625rem;
+    background: white;
+  }
+  .contact-card-header { display: flex; justify-content: space-between; align-items: flex-start; }
+  .contact-type {
+    display: inline-block;
+    padding: 2px 8px;
+    background: var(--primary);
+    color: white;
+    border-radius: 4px;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+  }
+  .contact-name { font-weight: 600; margin: 0.25rem 0; }
+  .contact-detail { font-size: 0.875rem; color: var(--muted); }
+  .contact-detail a { color: var(--primary-light); }
+
+  /* Documents */
+  .doc-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 0.75rem; }
+  .doc-card {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 0.875rem;
+    background: white;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .doc-card-icon {
+    width: 40px; height: 40px;
+    background: var(--info-bg);
+    color: var(--info);
+    display: grid; place-items: center;
+    border-radius: 6px;
+    font-weight: 700;
+    font-size: 0.8rem;
+  }
+  .doc-card-name { font-weight: 600; font-size: 0.875rem; word-break: break-word; }
+  .doc-card-meta { font-size: 0.75rem; color: var(--muted); }
+  .doc-card-actions { display: flex; gap: 0.5rem; margin-top: auto; }
+  .upload-area {
+    border: 2px dashed var(--border-strong);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    text-align: center;
+    background: white;
+    margin-bottom: 1rem;
+  }
+  .upload-area.drag-over { border-color: var(--primary); background: var(--info-bg); }
+  .storage-bar { height: 6px; background: var(--border); border-radius: 3px; margin-top: 6px; overflow: hidden; }
+  .storage-bar-fill { height: 100%; background: var(--primary); transition: width 0.3s; }
+  .storage-bar-fill.warn { background: var(--warning); }
+  .storage-bar-fill.danger { background: var(--danger); }
+
+  /* Utilities */
+  .utility-section { margin-bottom: 1.5rem; }
+  .utility-section h3 {
+    display: flex; align-items: center; gap: 0.5rem;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 0.4rem;
+    margin-bottom: 0.75rem;
+  }
+  .utility-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 0.625rem; }
+  .utility-link {
+    display: block;
+    padding: 0.75rem;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    transition: border-color 0.15s, transform 0.05s;
+  }
+  .utility-link:hover { border-color: var(--accent); text-decoration: none; transform: translateY(-1px); }
+  .utility-link-name { font-weight: 600; color: var(--primary); }
+  .utility-link-area { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
+  .utility-link-url { font-size: 0.75rem; color: var(--primary-light); margin-top: 4px; word-break: break-all; }
+
+  /* Modal */
+  .modal-backdrop {
+    position: fixed; inset: 0;
+    background: rgba(20, 30, 50, 0.55);
+    display: grid; place-items: center;
+    padding: 1rem;
+    z-index: 100;
+    animation: fadeIn 0.15s;
+  }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  .modal {
+    background: white;
+    border-radius: var(--radius-lg);
+    width: 100%;
+    max-width: 540px;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: var(--shadow-lg);
+  }
+  .modal-header {
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .modal-header h3 { margin: 0; }
+  .modal-close { background: none; border: none; font-size: 1.5rem; cursor: pointer; color: var(--muted); padding: 0; line-height: 1; }
+  .modal-body { padding: 1.25rem; }
+  .modal-footer { padding: 0.875rem 1.25rem; border-top: 1px solid var(--border); display: flex; justify-content: flex-end; gap: 0.5rem; }
+
+  /* Toast */
+  .toast-stack { position: fixed; bottom: 1.5rem; right: 1.5rem; z-index: 200; display: flex; flex-direction: column; gap: 0.5rem; }
+  .toast {
+    background: var(--primary);
+    color: white;
+    padding: 0.75rem 1rem;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-lg);
+    font-size: 0.9rem;
+    max-width: 360px;
+    animation: slideIn 0.2s;
+  }
+  .toast.success { background: var(--success); }
+  .toast.error { background: var(--danger); }
+  .toast.warn { background: var(--warning); }
+  @keyframes slideIn { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+
+  /* Empty state */
+  .empty {
+    text-align: center;
+    padding: 3rem 1rem;
+    color: var(--muted);
+  }
+  .empty-icon {
+    font-size: 3rem;
+    margin-bottom: 0.5rem;
+    opacity: 0.5;
+  }
+  .empty h3 { color: var(--text); margin-bottom: 0.25rem; }
+  .empty p { margin-bottom: 1rem; }
+
+  /* Pills/tags */
+  .home-type-pill {
+    display: inline-block;
+    padding: 2px 8px;
+    background: var(--accent);
+    color: var(--primary-dark);
+    border-radius: 10px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  /* Co-purchaser */
+  .copurchaser-card {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 0.875rem;
+    margin-bottom: 0.5rem;
+    background: white;
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .relationship-pill {
+    display: inline-block;
+    padding: 2px 8px;
+    background: var(--info-bg);
+    color: var(--info);
+    border-radius: 10px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+  }
+
+  /* Print styles */
+  @media print {
+    body { background: white; }
+    .header, .tabs, .page-header-actions, .no-print, .btn { display: none !important; }
+    .main { max-width: none; padding: 0; }
+    .card { box-shadow: none; border: 1px solid #ccc; page-break-inside: avoid; }
+    .checklist-item { page-break-inside: avoid; }
+    a { color: black; text-decoration: none; }
+    .reminders-banner { display: none; }
+  }
+  .print-only { display: none; }
+  @media print { .print-only { display: block; } }
+
+  /* Utility classes */
+  .text-muted { color: var(--muted); }
+  .text-sm { font-size: 0.875rem; }
+  .text-xs { font-size: 0.75rem; }
+  .mb-0 { margin-bottom: 0; }
+  .mb-1 { margin-bottom: 0.5rem; }
+  .mb-2 { margin-bottom: 1rem; }
+  .mb-3 { margin-bottom: 1.5rem; }
+  .mt-1 { margin-top: 0.5rem; }
+  .mt-2 { margin-top: 1rem; }
+  .flex { display: flex; }
+  .flex-between { display: flex; justify-content: space-between; align-items: center; }
+  .gap-1 { gap: 0.5rem; }
+  .gap-2 { gap: 1rem; }
+  .nowrap { white-space: nowrap; }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 5px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--muted); }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="modal-root"></div>
+<div id="toast-root" class="toast-stack"></div>
+
+<script>
+/* ============================================================
+   ClosingCompass — Ontario Home Closing Checklist
+   Single-file prototype. All data lives in your browser.
+   ============================================================ */
+
+/* ---------- Constants ---------- */
+const STORAGE_KEY = 'closingcompass_v1';
+const SESSION_KEY = 'closingcompass_session_v1';
+const HOME_TYPES = ['Single Detached', 'Semi-Detached', 'Townhome', 'Condo'];
+const CONTACT_TYPES = ['Lawyer', 'Mortgage Broker', 'Home Inspector', 'Builder', 'Real Estate Agent', 'Insurance Broker', 'Other'];
+const RELATIONSHIPS = ['Spouse', 'Partner', 'Co-Purchaser', 'Family Member', 'Friend', 'Other'];
+const MAX_DOC_BYTES = 1024 * 1024;            // 1 MB per file
+const MAX_TOTAL_DOC_BYTES = 4 * 1024 * 1024;  // 4 MB total per purchase (localStorage budget)
+
+/* ---------- Checklist templates ----------
+   relativeTo: 'closing' | 'deposit'
+   offsetDays: integer (negative = before reference, positive = after)
+*/
+const BUYER_CHECKLIST_TEMPLATE = [
+  // === EARLY (relative to deposit) ===
+  { relativeTo: 'deposit', offsetDays: 0, category: 'Legal', title: 'Save copy of Agreement of Purchase and Sale (APS)', description: 'Keep a digital and printed copy of the signed APS. Upload it to the Documents tab.' },
+
+  { relativeTo: 'deposit', offsetDays: 7, category: 'Legal', title: 'Hire a real estate lawyer', description: 'Choose an Ontario real estate lawyer. New-build condos in Ontario have a 10-day cooling-off period from signing — your lawyer should review the APS before that ends.',
+    links: [
+      { label: 'Find a lawyer (Law Society of Ontario)', url: 'https://lso.ca/public-resources/finding-a-lawyer-or-paralegal' },
+      { label: 'Find a lawyer in {city} (Google)', url: 'https://www.google.com/search?q=real+estate+lawyer+near+{city}' },
+    ]
+  },
+
+  { relativeTo: 'deposit', offsetDays: 14, category: 'Legal', title: 'Lawyer reviews APS and condo status certificate (if applicable)', description: 'For condos, request and review the status certificate within the cooling-off period.' },
+
+  { relativeTo: 'deposit', offsetDays: 21, category: 'Mortgage', title: 'Get mortgage pre-approval', description: 'Talk to a mortgage broker or your bank. Get a written pre-approval and rate hold.',
+    links: [
+      { label: 'Verify mortgage broker (FSRA)', url: 'https://www.fsrao.ca/consumers/mortgage-brokering' },
+      { label: 'CMHC — buyer info', url: 'https://www.cmhc-schl.gc.ca' },
+    ]
+  },
+
+  { relativeTo: 'deposit', offsetDays: 30, category: 'Builder', title: 'Confirm deposit was received', description: 'Get written confirmation from the builder/seller that your deposit cleared. New builds: deposits are protected by Tarion up to set limits.',
+    links: [{ label: 'Tarion — deposit protection', url: 'https://www.tarion.com' }]
+  },
+
+  { relativeTo: 'deposit', offsetDays: 60, category: 'Builder', title: 'Submit material/colour selections (new builds)', description: 'Builders typically require finishes selected within a fixed window after signing. Confirm your deadline.' },
+
+  // === ~6 MONTHS BEFORE CLOSING ===
+  { relativeTo: 'closing', offsetDays: -180, category: 'Mortgage', title: 'Begin mortgage shopping in earnest', description: 'Compare rates from multiple lenders/brokers. Lock in a rate hold (usually 90–120 days).',
+    links: [
+      { label: 'Bank of Canada rates', url: 'https://www.bankofcanada.ca' },
+      { label: 'CMHC — mortgage info', url: 'https://www.cmhc-schl.gc.ca' },
+    ]
+  },
+
+  { relativeTo: 'closing', offsetDays: -120, category: 'Insurance', title: 'Research home insurance providers', description: 'Get 2–3 quotes. Lenders require proof of insurance before funding the mortgage.',
+    links: [
+      { label: 'Insurance Bureau of Canada', url: 'http://www.ibc.ca' },
+      { label: 'Verify broker (FSRA)', url: 'https://www.fsrao.ca' },
+    ]
+  },
+
+  // === 90 DAYS ===
+  { relativeTo: 'closing', offsetDays: -90, category: 'Mortgage', title: 'Finalize mortgage application', description: 'Submit all required documents (income, ID, down payment proof) to your lender.' },
+
+  { relativeTo: 'closing', offsetDays: -90, category: 'Inspection', title: 'Book home inspector (resale only)', description: 'Schedule the home inspection if your APS has a conditional inspection clause.',
+    links: [
+      { label: 'Ontario Association of Home Inspectors', url: 'https://www.oahi.com' },
+      { label: 'CAHPI — Canadian Association', url: 'https://cahpi.ca' },
+      { label: 'Find inspector in {city} (Google Maps)', url: 'https://www.google.com/maps/search/?api=1&query=home+inspector+{city}' },
+    ]
+  },
+
+  { relativeTo: 'closing', offsetDays: -90, category: 'Builder', title: 'Confirm closing date with builder', description: 'New builds often see firm closing dates set ~90 days out. Confirm in writing.' },
+
+  // === 60 DAYS ===
+  { relativeTo: 'closing', offsetDays: -60, category: 'Moving', title: 'Get moving company quotes', description: 'Book early — late spring/summer movers fill up. Get at least 2 quotes.',
+    links: [
+      { label: 'Find movers near {city} (Google Maps)', url: 'https://www.google.com/maps/search/?api=1&query=moving+companies+near+{city}' },
+      { label: 'Canadian Association of Movers', url: 'https://www.mover.net' },
+    ]
+  },
+
+  { relativeTo: 'closing', offsetDays: -60, category: 'Mortgage', title: 'Confirm down payment funds liquid in account', description: 'Lenders verify funds. RRSP withdrawals under the Home Buyers Plan need to be in your chequing account 90 days before closing.',
+    links: [{ label: 'CRA — Home Buyers\' Plan', url: 'https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/rrsps-related-plans/what-home-buyers-plan.html' }]
+  },
+
+  { relativeTo: 'closing', offsetDays: -60, category: 'Address', title: 'Set up Canada Post mail forwarding', description: 'Schedule mail forwarding to start on closing day. Costs ~$100 for 4 months.',
+    links: [{ label: 'Canada Post — Mail forwarding', url: 'https://www.canadapost-postescanada.ca/cpc/en/personal/receiving/manage-mail/mail-forwarding.page' }]
+  },
+
+  // === 45 DAYS ===
+  { relativeTo: 'closing', offsetDays: -45, category: 'Legal', title: 'Initial meeting with your lawyer', description: 'Lawyer requests title search, surveys, mortgage instructions. Confirm closing cost estimate.' },
+
+  { relativeTo: 'closing', offsetDays: -45, category: 'Builder', title: 'Pre-Delivery Inspection (PDI) booking — new builds', description: 'Builders typically schedule the PDI ~30 days before closing. Confirm your appointment.',
+    links: [{ label: 'Tarion — about the PDI', url: 'https://www.tarion.com' }]
+  },
+
+  // === 30 DAYS ===
+  { relativeTo: 'closing', offsetDays: -30, category: 'Builder', title: 'Complete the Pre-Delivery Inspection (PDI)', description: 'Walk through with the builder. Document all defects on the Tarion PDI form. This is your warranty baseline.',
+    links: [{ label: 'Tarion homeowner portal (MyHome)', url: 'https://www.tarion.com' }]
+  },
+
+  { relativeTo: 'closing', offsetDays: -30, category: 'Insurance', title: 'Bind home insurance policy', description: 'Policy must be effective on closing day. Send the binder letter to your lawyer.',
+    links: [{ label: 'Insurance Bureau of Canada', url: 'http://www.ibc.ca' }]
+  },
+
+  { relativeTo: 'closing', offsetDays: -30, category: 'Utilities', title: 'Set up electricity transfer', description: 'Contact your local hydro provider (see Utilities tab). Schedule transfer for closing day.',
+    links: [
+      { label: 'Hydro One (most areas)', url: 'https://www.hydroone.com' },
+      { label: 'Toronto Hydro', url: 'https://www.torontohydro.com' },
+      { label: 'Alectra Utilities', url: 'https://www.alectrautilities.com' },
+      { label: 'Hydro Ottawa', url: 'https://hydroottawa.com' },
+    ]
+  },
+
+  { relativeTo: 'closing', offsetDays: -30, category: 'Utilities', title: 'Set up natural gas transfer (Enbridge)', description: 'Most of Ontario uses Enbridge Gas. Schedule transfer for closing day.',
+    links: [{ label: 'Enbridge Gas — moving', url: 'https://www.enbridgegas.com' }]
+  },
+
+  { relativeTo: 'closing', offsetDays: -30, category: 'Utilities', title: 'Transfer rental water heater (Enercare or Reliance)', description: 'Most new Ontario builds come with a rental water heater. Call to put the rental in your name on closing day.',
+    links: [
+      { label: 'Enercare', url: 'https://www.enercare.ca' },
+      { label: 'Reliance Home Comfort', url: 'https://www.reliancehomecomfort.com' },
+    ]
+  },
+
+  { relativeTo: 'closing', offsetDays: -30, category: 'Utilities', title: 'Set up water/wastewater account with municipality', description: 'Required in most Ontario municipalities. See Utilities tab for your city.',
+    links: [{ label: 'Find {city} water account (Google)', url: 'https://www.google.com/search?q={city}+water+account+sign+up' }]
+  },
+
+  { relativeTo: 'closing', offsetDays: -30, category: 'Utilities', title: 'Order internet/cable installation', description: 'Installs book up — schedule for closing day or shortly after.',
+    links: [
+      { label: 'Bell', url: 'https://www.bell.ca' },
+      { label: 'Rogers', url: 'https://www.rogers.com' },
+      { label: 'TekSavvy', url: 'https://www.teksavvy.com' },
+      { label: 'Cogeco', url: 'https://www.cogeco.ca' },
+    ]
+  },
+
+  { relativeTo: 'closing', offsetDays: -30, category: 'Security', title: 'Choose alarm / smart-home monitoring (optional)', description: 'If you want monitored security set up before move-in, book installation now.',
+    links: [
+      { label: 'ADT Canada', url: 'https://www.adt.ca' },
+      { label: 'Bell Smart Home', url: 'https://www.bell.ca' },
+      { label: 'Telus SmartHome Security', url: 'https://www.telus.com' },
+    ]
+  },
+
+  { relativeTo: 'closing', offsetDays: -30, category: 'Legal', title: 'Confirm Land Transfer Tax rebate (first-time buyer)', description: 'First-time Ontario buyers can claim up to $4,000 (Ontario) + $4,475 (Toronto). Tell your lawyer.',
+    links: [
+      { label: 'Ontario LTT rebate', url: 'https://www.ontario.ca/document/land-transfer-tax' },
+      { label: 'Toronto MLTT rebate', url: 'https://www.toronto.ca/services-payments/property-taxes-utilities/municipal-land-transfer-tax-mltt' },
+    ]
+  },
+
+  { relativeTo: 'closing', offsetDays: -30, category: 'Legal', title: 'Order title insurance (via lawyer)', description: 'Lawyer typically arranges this — confirm it is included in your closing costs.' },
+
+  // === 14 DAYS ===
+  { relativeTo: 'closing', offsetDays: -14, category: 'Legal', title: 'Receive closing cost statement from lawyer', description: 'Review land transfer tax, legal fees, adjustments, title insurance. Ask questions before signing.' },
+  { relativeTo: 'closing', offsetDays: -14, category: 'Mortgage', title: 'Sign mortgage commitment with lender', description: 'Final signed commitment goes to your lawyer.' },
+  { relativeTo: 'closing', offsetDays: -14, category: 'Moving', title: 'Confirm moving company date', description: 'Reconfirm time, address, payment method.' },
+  { relativeTo: 'closing', offsetDays: -14, category: 'Address', title: 'Notify employer, banks, subscriptions of address change', description: 'Update driver\'s licence, health card, CRA, banks, credit cards, insurance.',
+    links: [
+      { label: 'ServiceOntario', url: 'https://www.ontario.ca/page/serviceontario' },
+      { label: 'CRA — change address', url: 'https://www.canada.ca/en/revenue-agency/services/about-canada-revenue-agency-cra/update-your-cra-information-change-your-address.html' },
+    ]
+  },
+
+  // === 7 DAYS ===
+  { relativeTo: 'closing', offsetDays: -7, category: 'Legal', title: 'Sign closing documents at lawyer\'s office', description: 'Bring 2 pieces of ID (one photo). Bring certified cheque or wire confirmation for closing funds.' },
+  { relativeTo: 'closing', offsetDays: -7, category: 'Builder', title: 'Final walk-through (new build) or pre-closing visit (resale)', description: 'Confirm PDI deficiencies are fixed. Check appliances, faucets, outlets work.' },
+  { relativeTo: 'closing', offsetDays: -7, category: 'Moving', title: 'Pack essentials box (medications, chargers, toiletries, bedding)', description: 'You\'ll want one box you can find immediately on day 1.' },
+
+  // === CLOSING DAY ===
+  { relativeTo: 'closing', offsetDays: 0, category: 'Closing', title: 'Pick up keys', description: 'Usually mid-to-late afternoon once funds transfer. Lawyer will confirm timing.' },
+  { relativeTo: 'closing', offsetDays: 0, category: 'Closing', title: 'Take meter readings (hydro, gas, water)', description: 'Photograph each meter on arrival to dispute any pre-closing usage charges.' },
+  { relativeTo: 'closing', offsetDays: 0, category: 'Closing', title: 'Walk through and document any issues', description: 'Photo/video everything. New builds: list issues for the Tarion 30-day form.' },
+
+  // === AFTER CLOSING ===
+  { relativeTo: 'closing', offsetDays: 1, category: 'Security', title: 'Change all exterior locks (or rekey)', description: 'You don\'t know who else has keys. Budget a few hundred dollars.',
+    links: [{ label: 'Find locksmith in {city} (Google Maps)', url: 'https://www.google.com/maps/search/?api=1&query=locksmith+near+{city}' }]
+  },
+
+  { relativeTo: 'closing', offsetDays: 7, category: 'Address', title: 'Update driver\'s licence and health card address', description: 'Ontario requires driver\'s licence update within 6 days. Use ServiceOntario.',
+    links: [
+      { label: 'ServiceOntario — change address', url: 'https://www.ontario.ca/page/change-your-address' },
+      { label: 'Find ServiceOntario in {city} (Google Maps)', url: 'https://www.google.com/maps/search/?api=1&query=ServiceOntario+{city}' },
+    ]
+  },
+
+  { relativeTo: 'closing', offsetDays: 14, category: 'Property Tax', title: 'Set up property tax account with municipality', description: 'Confirm your property tax account is in your name, choose pre-authorized payment if you want.',
+    links: [{ label: 'Find {city} property tax (Google)', url: 'https://www.google.com/search?q={city}+property+tax+account+pre-authorized' }]
+  },
+
+  { relativeTo: 'closing', offsetDays: 30, category: 'Builder', title: 'Submit Tarion 30-day form (new builds only)', description: 'Online via MyHome. Lists everything not fixed during the PDI plus anything new. Critical for warranty coverage.',
+    links: [{ label: 'Tarion MyHome', url: 'https://www.tarion.com' }]
+  },
+
+  { relativeTo: 'closing', offsetDays: 365, category: 'Builder', title: 'Submit Tarion year-end form (new builds only)', description: 'Filed between day 30 and day 365 of possession. Don\'t miss this — it preserves warranty rights.',
+    links: [{ label: 'Tarion MyHome', url: 'https://www.tarion.com' }]
+  },
+];
+
+const BUILDER_CHECKLIST_TEMPLATE = [
+  // Communication / paperwork to buyer
+  { relativeTo: 'deposit', offsetDays: 0,   category: 'Paperwork', title: 'Send executed APS to buyer\'s lawyer', description: 'Provide a full executed copy and any addenda.' },
+  { relativeTo: 'deposit', offsetDays: 7,   category: 'Paperwork', title: 'Confirm Tarion enrolment with buyer', description: 'Send Tarion confirmation of enrolment to the buyer.' },
+  { relativeTo: 'deposit', offsetDays: 14,  category: 'Communication', title: 'Send welcome package & timeline to buyer', description: 'Include construction schedule, selection deadlines, contact info for site office.' },
+  { relativeTo: 'deposit', offsetDays: 30,  category: 'Selections', title: 'Send material/colour selection package', description: 'Include deadlines and cut-off dates for upgrades.' },
+  { relativeTo: 'deposit', offsetDays: 60,  category: 'Selections', title: 'Confirm selections received and processed', description: 'Document any change orders and pricing.' },
+
+  // Construction milestones (informational, before closing)
+  { relativeTo: 'closing', offsetDays: -180, category: 'Construction', title: 'Foundation pour milestone notice to buyer', description: 'Optional courtesy update.' },
+  { relativeTo: 'closing', offsetDays: -120, category: 'Construction', title: 'Framing complete — milestone notice', description: 'Optional courtesy update.' },
+  { relativeTo: 'closing', offsetDays: -90,  category: 'Construction', title: 'Drywall and insulation milestone notice', description: 'Optional courtesy update.' },
+
+  // Pre-closing
+  { relativeTo: 'closing', offsetDays: -60, category: 'Communication', title: 'Confirm firm closing date with buyer in writing', description: 'Reduces last-minute disputes.' },
+  { relativeTo: 'closing', offsetDays: -45, category: 'PDI',          title: 'Schedule PDI appointment with buyer', description: 'Coordinate site availability and buyer schedule.' },
+  { relativeTo: 'closing', offsetDays: -30, category: 'PDI',          title: 'Conduct Pre-Delivery Inspection with buyer', description: 'Walk-through with PDI form. Document deficiencies and timelines for repair.' },
+  { relativeTo: 'closing', offsetDays: -21, category: 'PDI',          title: 'Address PDI deficiencies', description: 'Schedule trades for any items committed to be fixed before closing.' },
+  { relativeTo: 'closing', offsetDays: -14, category: 'Compliance',   title: 'Confirm occupancy permit issued', description: 'Required for closing in most Ontario municipalities.' },
+  { relativeTo: 'closing', offsetDays: -14, category: 'Compliance',   title: 'Confirm Tarion possession notification submitted', description: 'Builder must notify Tarion of possession.' },
+  { relativeTo: 'closing', offsetDays: -7,  category: 'Communication', title: 'Send pre-closing checklist & manuals to buyer', description: 'Appliance manuals, warranty info, alarm codes, garage opener pairing.' },
+
+  // Closing day
+  { relativeTo: 'closing', offsetDays: 0, category: 'Closing',     title: 'Final walk-through with buyer', description: 'Confirm meter readings, hand over keys, garage remotes, mailbox keys.' },
+  { relativeTo: 'closing', offsetDays: 0, category: 'Closing',     title: 'Confirm receipt of closing funds from lawyer', description: 'Coordinate with builder\'s lawyer.' },
+
+  // After closing
+  { relativeTo: 'closing', offsetDays: 7,  category: 'Warranty', title: 'Set up trade follow-up for 30-day Tarion items', description: 'Schedule trades to address any items reported by the buyer.' },
+  { relativeTo: 'closing', offsetDays: 30, category: 'Warranty', title: 'Acknowledge buyer\'s 30-day Tarion form', description: 'Respond within timelines required by Tarion.' },
+  { relativeTo: 'closing', offsetDays: 365,category: 'Warranty', title: 'Acknowledge buyer\'s year-end Tarion form', description: 'Respond within timelines required by Tarion.' },
+];
+
+/* ---------- Ontario utility links (Ontario only) ---------- */
+const ONTARIO_UTILITIES = {
+  'Electricity (Hydro)': [
+    { name: 'Hydro One', url: 'https://www.hydroone.com', area: 'Most of rural Ontario and many municipalities' },
+    { name: 'Toronto Hydro', url: 'https://www.torontohydro.com', area: 'City of Toronto' },
+    { name: 'Alectra Utilities', url: 'https://www.alectrautilities.com', area: 'Mississauga, Brampton, Vaughan, Markham, Hamilton, Guelph, St. Catharines and more' },
+    { name: 'Hydro Ottawa', url: 'https://hydroottawa.com', area: 'City of Ottawa' },
+    { name: 'Elexicon Energy', url: 'https://www.elexiconenergy.com', area: 'Ajax, Pickering, Whitby, Belleville, Clarington and more' },
+    { name: 'London Hydro', url: 'https://www.londonhydro.com', area: 'City of London' },
+    { name: 'Oakville Hydro', url: 'https://www.oakvillehydro.com', area: 'Oakville' },
+    { name: 'Utilities Kingston', url: 'https://www.utilitieskingston.com', area: 'Kingston' },
+    { name: 'Burlington Hydro', url: 'https://www.burlingtonhydro.com', area: 'Burlington' },
+    { name: 'Festival Hydro', url: 'https://www.festivalhydro.com', area: 'Stratford and area' },
+  ],
+  'Natural Gas': [
+    { name: 'Enbridge Gas', url: 'https://www.enbridgegas.com', area: 'Most of Ontario (formerly Union Gas, merged with Enbridge)' },
+    { name: 'EPCOR Natural Gas — Aylmer / Southern Bruce', url: 'https://www.epcor.com', area: 'Aylmer and parts of Southern Bruce only' },
+  ],
+  'Home Services & Equipment Rentals': [
+    { name: 'Enercare — water heater, furnace & A/C rentals + protection plans', url: 'https://www.enercare.ca', area: 'Province-wide. Most new Ontario builds come with an Enercare rental water heater — call to transfer the rental to your name on closing.' },
+    { name: 'Reliance Home Comfort — water heater, HVAC rentals & service', url: 'https://www.reliancehomecomfort.com', area: 'Province-wide alternative to Enercare.' },
+    { name: 'HomeServe — home repair / protection plans', url: 'https://www.homeserve.com/ca', area: 'Optional protection for plumbing, electrical and appliances.' },
+  ],
+  'Water & Sewer (Municipal)': [
+    { name: 'City of Toronto — Utility (water) account', url: 'https://www.toronto.ca/services-payments/water-environment', area: 'Toronto. Manage water bill via "MyToronto Pay".' },
+    { name: 'Region of Peel — Mississauga, Brampton, Caledon', url: 'https://www.peelregion.ca/water', area: 'Peel Region water billing.' },
+    { name: 'York Region Water', url: 'https://www.york.ca/water', area: 'Markham, Vaughan, Richmond Hill, Aurora, Newmarket and more.' },
+    { name: 'City of Ottawa — MyServiceOttawa account portal', url: 'https://ottawa.ca/en/online-services', area: 'Ottawa. Open your water/sewer account through MyServiceOttawa.' },
+    { name: 'Halton Region Water', url: 'https://www.halton.ca', area: 'Burlington, Oakville, Milton, Halton Hills.' },
+    { name: 'Region of Durham Water', url: 'https://www.durham.ca', area: 'Pickering, Ajax, Whitby, Oshawa, Clarington and more.' },
+    { name: 'Region of Waterloo Water', url: 'https://www.regionofwaterloo.ca', area: 'Kitchener, Waterloo, Cambridge.' },
+    { name: 'City of Hamilton — Alectra Utilities (water billing)', url: 'https://www.alectrautilities.com', area: 'Hamilton water is billed through Alectra Utilities.' },
+    { name: 'City of London — MyLondon online services', url: 'https://london.ca/online-services', area: 'London. Open your water account through the City of London online services portal.' },
+  ],
+  'Internet, TV & Phone': [
+    { name: 'Bell Canada', url: 'https://www.bell.ca', area: 'Province-wide internet, TV, mobile and home phone.' },
+    { name: 'Rogers', url: 'https://www.rogers.com', area: 'Province-wide internet, TV, mobile and home phone.' },
+    { name: 'TekSavvy', url: 'https://www.teksavvy.com', area: 'Province-wide independent ISP (cable, DSL, fibre).' },
+    { name: 'Beanfield', url: 'https://www.beanfield.com', area: 'Toronto / GTA fibre.' },
+    { name: 'VMedia', url: 'https://www.vmedia.ca', area: 'Province-wide independent ISP and IPTV.' },
+    { name: 'Start.ca', url: 'https://start.ca', area: 'London, GTA, parts of southwestern Ontario.' },
+    { name: 'Cogeco', url: 'https://www.cogeco.ca', area: 'Hamilton, Burlington, Niagara, Kingston, Belleville, Cornwall, Peterborough and other Ontario regions outside Bell/Rogers cable footprints.' },
+    { name: 'Distributel', url: 'https://www.distributel.ca', area: 'Province-wide independent ISP.' },
+  ],
+  'Security & Alarm Monitoring': [
+    { name: 'ADT Canada', url: 'https://www.adt.ca', area: 'Monitored alarm and smart home security, province-wide.' },
+    { name: 'Bell Smart Home (formerly AlarmForce)', url: 'https://www.bell.ca', area: 'Bell-operated alarm and home monitoring.' },
+    { name: 'Telus SmartHome Security', url: 'https://www.telus.com', area: 'Telus-operated home security and automation.' },
+    { name: 'Vivint Smart Home', url: 'https://www.vivint.com', area: 'Smart home security and automation, Canada-wide.' },
+    { name: 'Find a local locksmith / security installer (Google Maps)', url: 'https://www.google.com/maps/search/?api=1&query=alarm+monitoring+Ontario', area: 'Search for local installers near you.' },
+  ],
+  'Property Tax (Municipal)': [
+    { name: 'City of Toronto — property tax', url: 'https://www.toronto.ca/services-payments/property-taxes-utilities', area: 'Toronto. Set up Pre-Authorized Tax Payment (PTP).' },
+    { name: 'Mississauga — property tax', url: 'https://www.mississauga.ca/services-and-programs/property-taxes', area: 'Mississauga.' },
+    { name: 'Brampton — property tax', url: 'https://www.brampton.ca', area: 'Brampton.' },
+    { name: 'Vaughan — property tax', url: 'https://www.vaughan.ca', area: 'Vaughan.' },
+    { name: 'Markham — property tax', url: 'https://www.markham.ca', area: 'Markham.' },
+    { name: 'City of Ottawa — property tax', url: 'https://ottawa.ca/en/living-ottawa/taxes/property-taxes', area: 'Ottawa.' },
+    { name: 'City of Hamilton — property tax', url: 'https://www.hamilton.ca', area: 'Hamilton.' },
+    { name: 'City of London — property tax', url: 'https://london.ca', area: 'London.' },
+    { name: 'Oakville — property tax', url: 'https://www.oakville.ca', area: 'Oakville.' },
+    { name: 'Burlington — property tax', url: 'https://www.burlington.ca', area: 'Burlington.' },
+    { name: 'Kitchener — property tax', url: 'https://www.kitchener.ca', area: 'Kitchener.' },
+    { name: 'Find your municipality (Google)', url: 'https://www.google.com/search?q=property+tax+account+Ontario+municipality', area: 'Use this if your city isn\'t listed above.' },
+  ],
+  'Government, Tax & Warranty (Required)': [
+    { name: 'Tarion — New Home Warranty Program', url: 'https://www.tarion.com', area: 'Required for all new home purchases in Ontario. Submit 30-day and year-end forms here.' },
+    { name: 'HCRA — Verify your builder is licensed', url: 'https://www.hcraontario.ca', area: 'Home Construction Regulatory Authority. Check builder licence and history.' },
+    { name: 'Ontario Land Transfer Tax (info & calculator)', url: 'https://www.ontario.ca/document/land-transfer-tax', area: 'Provincial tax. First-time buyer rebate up to $4,000.' },
+    { name: 'Toronto Municipal Land Transfer Tax', url: 'https://www.toronto.ca/services-payments/property-taxes-utilities/municipal-land-transfer-tax-mltt', area: 'Toronto buyers only. First-time buyer rebate up to $4,475.' },
+    { name: 'ServiceOntario — change driver\'s licence & health card address', url: 'https://www.ontario.ca/page/serviceontario', area: 'Required within days of moving.' },
+    { name: 'Canada Post mail forwarding', url: 'https://www.canadapost-postescanada.ca/cpc/en/personal/receiving/manage-mail/mail-forwarding.page', area: 'Set up before closing day.' },
+    { name: 'MPAC — Property assessment', url: 'https://www.mpac.ca', area: 'Municipal Property Assessment Corporation. Determines property tax assessment.' },
+    { name: 'FSRA — regulator for insurance & mortgage brokers', url: 'https://www.fsrao.ca', area: 'Verify your mortgage broker or insurance agent is licensed.' },
+    { name: 'CRA — Home Buyers\' Plan (RRSP withdrawal)', url: 'https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/rrsps-related-plans/what-home-buyers-plan.html', area: 'Withdraw up to $60,000 from RRSP for first home.' },
+    { name: 'CMHC — Mortgage default insurance & buyer info', url: 'https://www.cmhc-schl.gc.ca', area: 'Required if down payment is under 20%.' },
+  ],
+};
+
+/* ---------- Storage layer ---------- */
+function loadDB() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return { users: [], purchases: [] };
+    const db = JSON.parse(raw);
+    db.users = db.users || [];
+    db.purchases = db.purchases || [];
+    return db;
+  } catch (e) {
+    console.error('Failed to load DB:', e);
+    return { users: [], purchases: [] };
+  }
+}
+function saveDB(db) {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
+    return true;
+  } catch (e) {
+    console.error('Save failed:', e);
+    toast('Storage full or unavailable. Try removing some documents.', 'error');
+    return false;
+  }
+}
+function loadSession() {
+  try { return JSON.parse(sessionStorage.getItem(SESSION_KEY) || localStorage.getItem(SESSION_KEY) || 'null'); }
+  catch { return null; }
+}
+function saveSession(userId, remember) {
+  const data = JSON.stringify({ userId });
+  try {
+    if (remember) localStorage.setItem(SESSION_KEY, data);
+    else sessionStorage.setItem(SESSION_KEY, data);
+  } catch (e) {
+    console.warn('Session storage unavailable; session is in-memory only.', e);
+  }
+}
+function clearSession() {
+  try { localStorage.removeItem(SESSION_KEY); } catch(e) {}
+  try { sessionStorage.removeItem(SESSION_KEY); } catch(e) {}
+}
+
+/* ---------- App state ---------- */
+const state = {
+  db: loadDB(),
+  session: loadSession(),
+  route: { name: 'auth', params: {}, query: {} },
+};
+
+function currentUser() {
+  if (!state.session) return null;
+  return state.db.users.find(u => u.id === state.session.userId) || null;
+}
+function userPurchases() {
+  const u = currentUser();
+  if (!u) return [];
+  return state.db.purchases.filter(p => p.userId === u.id);
+}
+function getPurchase(id) {
+  return state.db.purchases.find(p => p.id === id) || null;
+}
+
+/* ---------- Helpers ---------- */
+function uid() { return 'id_' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36); }
+function escapeHtml(s) {
+  if (s == null) return '';
+  return String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+}
+function escapeAttr(s) { return escapeHtml(s); }
+function fmtDate(iso) {
+  if (!iso) return '—';
+  const d = new Date(iso + (iso.length === 10 ? 'T00:00:00' : ''));
+  if (isNaN(d.getTime())) return '—';
+  return d.toLocaleDateString('en-CA', { year: 'numeric', month: 'short', day: 'numeric' });
+}
+function todayISO() {
+  const d = new Date();
+  return d.toISOString().slice(0, 10);
+}
+function addDays(iso, days) {
+  const d = new Date(iso + 'T00:00:00');
+  d.setDate(d.getDate() + days);
+  return d.toISOString().slice(0, 10);
+}
+function daysBetween(fromIso, toIso) {
+  const a = new Date(fromIso + 'T00:00:00');
+  const b = new Date(toIso + 'T00:00:00');
+  return Math.round((b - a) / 86400000);
+}
+function isValidEmail(e) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e || ''); }
+function bytesToReadable(b) {
+  if (b < 1024) return b + ' B';
+  if (b < 1024*1024) return (b/1024).toFixed(1) + ' KB';
+  return (b/(1024*1024)).toFixed(2) + ' MB';
+}
+function substituteLinks(links, purchase) {
+  if (!links || !links.length) return [];
+  const cityRaw = (purchase && purchase.city ? purchase.city : '').trim();
+  const cityForLabel = cityRaw || 'your area';
+  // For URL: prefer "City Ontario" when city is set; otherwise just "Ontario"
+  const cityForUrlText = cityRaw ? (cityRaw + ' Ontario') : 'Ontario';
+  const cityForUrl = encodeURIComponent(cityForUrlText);
+  return links.map(l => ({
+    label: (l.label || l.url).replace(/\{city\}/g, cityForLabel),
+    url: l.url.replace(/\{city\}/g, cityForUrl),
+  }));
+}
+async function hashPassword(password, salt) {
+  if (typeof crypto !== 'undefined' && crypto.subtle && crypto.subtle.digest && window.isSecureContext) {
+    try {
+      const data = new TextEncoder().encode(password + ':' + salt);
+      const buf = await crypto.subtle.digest('SHA-256', data);
+      return 'sha:' + Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2,'0')).join('');
+    } catch (e) { /* fall through to simple hash */ }
+  }
+  // Non-cryptographic fallback for environments without SubtleCrypto (local-only prototype)
+  let h1 = 2166136261, h2 = 5381;
+  const s = password + ':' + salt + ':closingcompass';
+  for (let i = 0; i < s.length; i++) {
+    const c = s.charCodeAt(i);
+    h1 ^= c; h1 = Math.imul(h1, 16777619);
+    h2 = ((h2 << 5) + h2) ^ c;
+  }
+  return 'fnv:' + (h1 >>> 0).toString(16) + (h2 >>> 0).toString(16) + ':' + s.length.toString(16);
+}
+function randomSalt() {
+  if (typeof crypto !== 'undefined' && crypto.getRandomValues) {
+    const arr = new Uint8Array(16);
+    crypto.getRandomValues(arr);
+    return Array.from(arr).map(b => b.toString(16).padStart(2,'0')).join('');
+  }
+  return Array.from({length:32}, () => Math.floor(Math.random()*16).toString(16)).join('');
+}
+
+/* ---------- Toast ---------- */
+function toast(msg, kind = '', timeoutMs = 3500) {
+  const root = document.getElementById('toast-root');
+  const el = document.createElement('div');
+  el.className = 'toast ' + kind;
+  el.textContent = msg;
+  root.appendChild(el);
+  setTimeout(() => { el.style.opacity = '0'; el.style.transition = 'opacity 0.3s'; setTimeout(() => el.remove(), 300); }, timeoutMs);
+}
+
+/* ---------- Modal & Confirm ---------- */
+function openModal({ title, body, footer }) {
+  return new Promise(resolve => {
+    const root = document.getElementById('modal-root');
+    root.innerHTML = `
+      <div class="modal-backdrop" data-close>
+        <div class="modal" role="dialog" aria-modal="true">
+          <div class="modal-header"><h3>${escapeHtml(title)}</h3><button class="modal-close" data-close aria-label="Close">×</button></div>
+          <div class="modal-body">${body}</div>
+          ${footer ? `<div class="modal-footer">${footer}</div>` : ''}
+        </div>
+      </div>`;
+    function close(result) {
+      root.innerHTML = '';
+      resolve(result);
+    }
+    root.addEventListener('click', e => {
+      if (e.target.matches('[data-close]')) close(null);
+      if (e.target.matches('[data-modal-action]')) close(e.target.getAttribute('data-modal-action'));
+    });
+    root._close = close;
+    setTimeout(() => {
+      const firstInput = root.querySelector('input, select, textarea, button');
+      if (firstInput) firstInput.focus();
+    }, 50);
+  });
+}
+async function confirmDialog(message, { confirmText = 'Confirm', cancelText = 'Cancel', danger = false, requireText = null } = {}) {
+  const requireField = requireText
+    ? `<div class="field mt-2"><label>Type <strong>${escapeHtml(requireText)}</strong> to confirm</label><input type="text" id="confirm-typed"></div>`
+    : '';
+  const result = await openModal({
+    title: 'Confirm',
+    body: `<p>${escapeHtml(message)}</p>${requireField}`,
+    footer: `
+      <button class="btn btn-secondary" data-modal-action="cancel">${escapeHtml(cancelText)}</button>
+      <button class="btn ${danger ? 'btn-danger' : 'btn-primary'}" id="confirm-ok-btn">${escapeHtml(confirmText)}</button>
+    `,
+  });
+  return result;
+}
+// Custom confirm with required-typed-text validation
+function confirmTyped(message, requiredText, { confirmText = 'Delete', cancelText = 'Cancel' } = {}) {
+  return new Promise(resolve => {
+    const root = document.getElementById('modal-root');
+    root.innerHTML = `
+      <div class="modal-backdrop" data-close>
+        <div class="modal" role="dialog">
+          <div class="modal-header"><h3>Confirm</h3><button class="modal-close" data-close>×</button></div>
+          <div class="modal-body">
+            <p>${escapeHtml(message)}</p>
+            <div class="field mt-2"><label>Type <strong>${escapeHtml(requiredText)}</strong> to confirm</label><input type="text" id="ct-input" autocomplete="off"></div>
+            <p class="text-xs text-muted">This action cannot be undone.</p>
+          </div>
+          <div class="modal-footer">
+            <button class="btn btn-secondary" data-close>${escapeHtml(cancelText)}</button>
+            <button class="btn btn-danger" id="ct-ok" disabled>${escapeHtml(confirmText)}</button>
+          </div>
+        </div>
+      </div>`;
+    const input = document.getElementById('ct-input');
+    const okBtn = document.getElementById('ct-ok');
+    input.addEventListener('input', () => {
+      okBtn.disabled = input.value.trim() !== requiredText;
+    });
+    okBtn.addEventListener('click', () => { root.innerHTML = ''; resolve(true); });
+    root.querySelectorAll('[data-close]').forEach(el => el.addEventListener('click', e => {
+      if (e.target.matches('[data-close]')) { root.innerHTML = ''; resolve(false); }
+    }));
+    setTimeout(() => input.focus(), 50);
+  });
+}
+
+/* ---------- Router ---------- */
+function parseHash(input) {
+  const raw = (input != null ? input : location.hash) || '';
+  const hash = raw.replace(/^#\/?/, '');
+  const [pathPart, queryPart] = hash.split('?');
+  const segments = pathPart.split('/').filter(Boolean);
+  const query = {};
+  if (queryPart) {
+    queryPart.split('&').forEach(p => {
+      const [k, v] = p.split('=');
+      query[decodeURIComponent(k)] = decodeURIComponent(v || '');
+    });
+  }
+  if (segments.length === 0) return { name: state.session ? 'dashboard' : 'auth', params: {}, query };
+  if (segments[0] === 'login') return { name: 'auth', params: { mode: 'login' }, query };
+  if (segments[0] === 'signup') return { name: 'auth', params: { mode: 'signup' }, query };
+  if (segments[0] === 'dashboard') return { name: 'dashboard', params: {}, query };
+  if (segments[0] === 'purchase') {
+    if (segments[1] === 'new') return { name: 'purchase-new', params: {}, query };
+    const id = segments[1];
+    const sub = segments[2] || 'overview';
+    if (sub === 'edit') return { name: 'purchase-edit', params: { id }, query };
+    if (sub === 'print') return { name: 'purchase-print', params: { id }, query };
+    return { name: 'purchase-detail', params: { id, tab: sub }, query };
+  }
+  if (segments[0] === 'account') return { name: 'account', params: {}, query };
+  return { name: state.session ? 'dashboard' : 'auth', params: {}, query };
+}
+function navigate(path) {
+  const newHash = path.startsWith('#') ? path : '#' + (path.startsWith('/') ? path : '/' + path);
+  try {
+    if (location.hash !== newHash) {
+      try { history.pushState(null, '', newHash); }
+      catch (e) { location.hash = newHash; }
+    }
+  } catch (e) { /* sandbox blocked URL update — that's fine, we still re-render */ }
+  state.route = parseHash(newHash);
+  render();
+}
+function goBack() {
+  try {
+    if (history.length > 1) { history.back(); return; }
+  } catch(e) {}
+  navigate('/dashboard');
+}
+window.addEventListener('hashchange', () => { state.route = parseHash(); render(); });
+window.addEventListener('popstate', () => { state.route = parseHash(); render(); });
+
+/* ---------- Checklist generation ---------- */
+function generateChecklist(role, depositDate, closingDate) {
+  const tpl = role === 'builder' ? BUILDER_CHECKLIST_TEMPLATE : BUYER_CHECKLIST_TEMPLATE;
+  return tpl.map(item => {
+    const ref = item.relativeTo === 'deposit' ? depositDate : closingDate;
+    const dueDate = ref ? addDays(ref, item.offsetDays) : null;
+    return {
+      id: uid(),
+      title: item.title,
+      description: item.description || '',
+      category: item.category,
+      dueDate,
+      completed: false,
+      completedAt: null,
+      custom: false,
+      notes: '',
+      links: item.links || [],
+    };
+  });
+}
+
+/* ---------- Render: AUTH ---------- */
+function renderAuth() {
+  const mode = state.route.params.mode || 'login';
+  const app = document.getElementById('app');
+  app.innerHTML = `
+    <div class="auth-wrap">
+      <div class="auth-card">
+        <div style="text-align:center; margin-bottom: 1rem;">
+          <div style="display:inline-grid; place-items:center; width:56px; height:56px; background: var(--accent); border-radius:12px; color: var(--primary-dark); font-size:1.5rem; font-weight:700;">CC</div>
+        </div>
+        <h1>ClosingCompass</h1>
+        <p class="auth-tag">Your Ontario home closing checklist, organized.</p>
+        <div class="auth-tabs">
+          <button class="auth-tab ${mode==='login'?'active':''}" data-mode="login">Sign In</button>
+          <button class="auth-tab ${mode==='signup'?'active':''}" data-mode="signup">Create Account</button>
+        </div>
+        <form id="auth-form" novalidate>
+          ${mode === 'signup' ? `
+            <div class="field">
+              <label>Full Name <span class="required">*</span></label>
+              <input type="text" name="name" required autocomplete="name">
+            </div>
+            <div class="field">
+              <label>I am a... <span class="required">*</span></label>
+              <select name="role" required>
+                <option value="">Select your role</option>
+                <option value="buyer">Home Buyer</option>
+                <option value="builder">Builder / Developer</option>
+              </select>
+              <div class="field-hint">Choose Home Buyer if you are purchasing a property. Choose Builder if you build/sell properties.</div>
+            </div>
+          ` : ''}
+          <div class="field">
+            <label>Email <span class="required">*</span></label>
+            <input type="email" name="email" required autocomplete="email">
+          </div>
+          <div class="field">
+            <label>Password <span class="required">*</span></label>
+            <input type="password" name="password" required minlength="6" autocomplete="${mode==='signup'?'new-password':'current-password'}">
+            ${mode==='signup' ? '<div class="field-hint">At least 6 characters.</div>' : ''}
+          </div>
+          <div class="field" style="display:flex; align-items:center; gap:0.5rem; margin-top:0.5rem;">
+            <input type="checkbox" name="remember" id="remember" checked style="width:auto;">
+            <label for="remember" style="margin:0;">Keep me signed in on this device</label>
+          </div>
+          <div id="auth-error" class="field-error" style="display:none;"></div>
+          <button type="submit" class="btn btn-primary btn-block" style="margin-top: 0.5rem;">${mode==='signup' ? 'Create Account' : 'Sign In'}</button>
+        </form>
+        <div class="auth-disclaimer">
+          <strong>Prototype notice:</strong> All accounts and data are stored in your browser only. They will not sync across devices and will be lost if you clear your browser data. This is a working prototype — not a hosted service.
+        </div>
+      </div>
+    </div>
+  `;
+  app.querySelectorAll('.auth-tab').forEach(t => {
+    t.addEventListener('click', () => navigate('/' + t.dataset.mode));
+  });
+  document.getElementById('auth-form').addEventListener('submit', async e => {
+    e.preventDefault();
+    const fd = new FormData(e.target);
+    const errEl = document.getElementById('auth-error');
+    errEl.style.display = 'none';
+    const showErr = msg => { errEl.textContent = msg; errEl.style.display = 'block'; };
+    try {
+      const email = (fd.get('email') || '').toString().trim().toLowerCase();
+      const password = (fd.get('password') || '').toString();
+      const remember = fd.get('remember') === 'on';
+
+      if (!isValidEmail(email)) return showErr('Please enter a valid email address.');
+      if (password.length < 6) return showErr('Password must be at least 6 characters.');
+
+      if (mode === 'signup') {
+        const name = (fd.get('name') || '').toString().trim();
+        const role = (fd.get('role') || '').toString();
+        if (!name) return showErr('Please enter your name.');
+        if (!['buyer','builder'].includes(role)) return showErr('Please select a role: Home Buyer or Builder.');
+        if (state.db.users.some(u => u.email === email)) return showErr('An account with that email already exists. Try signing in.');
+        const salt = randomSalt();
+        const hash = await hashPassword(password, salt);
+        const user = { id: uid(), email, name, role, salt, hash, createdAt: new Date().toISOString() };
+        state.db.users.push(user);
+        saveDB(state.db);
+        saveSession(user.id, remember);
+        state.session = { userId: user.id };
+        toast(`Welcome, ${user.name.split(' ')[0]}!`, 'success');
+        navigate('/dashboard');
+      } else {
+        const user = state.db.users.find(u => u.email === email);
+        if (!user) return showErr('No account found with that email. Switch to Create Account to sign up.');
+        const hash = await hashPassword(password, user.salt);
+        if (hash !== user.hash) return showErr('Incorrect password.');
+        saveSession(user.id, remember);
+        state.session = { userId: user.id };
+        toast(`Welcome back, ${user.name.split(' ')[0]}!`, 'success');
+        navigate('/dashboard');
+      }
+    } catch (err) {
+      console.error('Auth error:', err);
+      showErr('Something went wrong: ' + (err && err.message ? err.message : err));
+    }
+  });
+}
+
+/* ---------- Render: HEADER ---------- */
+function renderHeader() {
+  const u = currentUser();
+  if (!u) return '';
+  return `
+    <header class="header no-print">
+      <div class="brand" data-nav="/dashboard">
+        <div class="brand-mark">CC</div>
+        <div class="brand-name">Closing<span>Compass</span></div>
+      </div>
+      <div class="header-right">
+        <div class="header-user">
+          <strong>${escapeHtml(u.name)}</strong>
+          <span class="header-role">${u.role}</span>
+        </div>
+        <button class="btn btn-sm btn-accent" data-action="logout">Sign Out</button>
+      </div>
+    </header>
+  `;
+}
+
+/* ---------- Render: DASHBOARD ---------- */
+function renderDashboard() {
+  const u = currentUser();
+  const purchases = userPurchases();
+  const today = todayISO();
+
+  // Build reminders: items due in next 14 days OR overdue and incomplete, across all purchases
+  const reminders = [];
+  purchases.forEach(p => {
+    (p.checklist || []).forEach(item => {
+      if (item.completed || !item.dueDate) return;
+      const days = daysBetween(today, item.dueDate);
+      if (days <= 14) reminders.push({ purchase: p, item, days });
+    });
+  });
+  reminders.sort((a, b) => a.days - b.days);
+  const topReminders = reminders.slice(0, 8);
+
+  const purchaseCardsHtml = purchases.length === 0 ? `
+    <div class="empty">
+      <div class="empty-icon">🏠</div>
+      <h3>No properties yet</h3>
+      <p>Add your first ${u.role === 'builder' ? 'project' : 'property purchase'} to generate a closing checklist.</p>
+      <button class="btn btn-primary" data-nav="/purchase/new">+ Add ${u.role === 'builder' ? 'Project' : 'Property'}</button>
+    </div>
+  ` : `
+    <div class="purchase-grid">
+      ${purchases.map(p => {
+        const total = (p.checklist || []).length;
+        const done = (p.checklist || []).filter(i => i.completed).length;
+        const pct = total ? Math.round(done * 100 / total) : 0;
+        const daysToClose = p.closingDate ? daysBetween(today, p.closingDate) : null;
+        const closeLabel = daysToClose === null ? 'No date set' :
+          daysToClose < 0 ? `Closed ${Math.abs(daysToClose)}d ago` :
+          daysToClose === 0 ? 'Closing today' :
+          `${daysToClose}d to closing`;
+        return `
+          <div class="purchase-card" data-nav="/purchase/${p.id}">
+            <div class="purchase-card-top">
+              <div>
+                <h3>${escapeHtml(p.propertyName || 'Untitled')}</h3>
+                <div class="addr">${escapeHtml(p.address || '')}${p.city ? ', ' + escapeHtml(p.city) : ''}</div>
+              </div>
+              <span class="home-type-pill">${escapeHtml(p.homeType || 'Other')}</span>
+            </div>
+            <div class="meta">
+              <div class="meta-item"><span class="meta-label">Closing</span><span class="meta-val">${fmtDate(p.closingDate)}</span></div>
+              <div class="meta-item"><span class="meta-label">Status</span><span class="meta-val">${closeLabel}</span></div>
+            </div>
+            <div class="progress">
+              <div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div>
+              <div class="progress-text"><span>${done}/${total} tasks done</span><span>${pct}%</span></div>
+            </div>
+          </div>
+        `;
+      }).join('')}
+    </div>
+  `;
+
+  const remindersHtml = topReminders.length === 0 ? '' : `
+    <div class="reminders-banner">
+      <h3>⏰ Upcoming &amp; overdue reminders</h3>
+      <ul class="reminder-list">
+        ${topReminders.map(r => `
+          <li>
+            <span>
+              <a data-nav="/purchase/${r.purchase.id}/checklist">${escapeHtml(r.item.title)}</a>
+              <span class="text-muted"> — ${escapeHtml(r.purchase.propertyName)}</span>
+            </span>
+            <span class="due-pill ${r.days < 0 ? 'overdue' : r.days <= 7 ? 'soon' : ''}">
+              ${r.days < 0 ? `Overdue by ${Math.abs(r.days)}d` : r.days === 0 ? 'Due today' : `Due in ${r.days}d`}
+              · ${fmtDate(r.item.dueDate)}
+            </span>
+          </li>
+        `).join('')}
+      </ul>
+      <p class="text-xs text-muted mb-0 mt-1">Open a property to see its full checklist. (Email reminders require a hosted version — see the auth screen disclaimer.)</p>
+    </div>
+  `;
+
+  document.getElementById('app').innerHTML = `
+    ${renderHeader()}
+    <main class="main">
+      <div class="page-header">
+        <h1>Your ${u.role === 'builder' ? 'Projects' : 'Properties'}</h1>
+        <div class="page-header-actions">
+          <button class="btn btn-secondary" data-action="export-all">Export All Data</button>
+          <button class="btn btn-secondary" data-action="import-data">Import Data</button>
+          <button class="btn btn-primary" data-nav="/purchase/new">+ Add ${u.role === 'builder' ? 'Project' : 'Property'}</button>
+        </div>
+      </div>
+      ${remindersHtml}
+      ${purchaseCardsHtml}
+    </main>
+  `;
+}
+
+/* ---------- Render: PURCHASE FORM (new + edit) ---------- */
+function renderPurchaseForm(isEdit) {
+  const u = currentUser();
+  const id = state.route.params.id;
+  const existing = isEdit ? getPurchase(id) : null;
+  if (isEdit && (!existing || existing.userId !== u.id)) {
+    navigate('/dashboard');
+    return;
+  }
+  const p = existing || {
+    propertyName: '', address: '', city: '', postalCode: '',
+    homeType: '', builderName: '',
+    depositDate: '', closingDate: '',
+    purchasePrice: '', notes: '',
+  };
+
+  document.getElementById('app').innerHTML = `
+    ${renderHeader()}
+    <main class="main">
+      <div class="breadcrumb">
+        <a data-nav="/dashboard">Dashboard</a>
+        ${isEdit ? `<span class="sep">›</span><a data-nav="/purchase/${id}">${escapeHtml(p.propertyName)}</a><span class="sep">›</span>Edit` : `<span class="sep">›</span>New ${u.role === 'builder' ? 'Project' : 'Property'}`}
+      </div>
+      <div class="page-header">
+        <h1>${isEdit ? 'Edit ' + escapeHtml(p.propertyName) : 'New ' + (u.role === 'builder' ? 'Project' : 'Property')}</h1>
+        <div class="page-header-actions">
+          <button class="btn btn-secondary" data-action="back">← Back</button>
+        </div>
+      </div>
+      <div class="card">
+        <form id="purchase-form">
+          <div class="field">
+            <label>Nickname for this property <span class="required">*</span></label>
+            <input type="text" name="propertyName" required value="${escapeAttr(p.propertyName)}" placeholder="e.g. Maple Lane Townhome">
+            <div class="field-hint">Just a name to help you tell properties apart.</div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label>Street address <span class="required">*</span></label>
+              <input type="text" name="address" required value="${escapeAttr(p.address)}" placeholder="123 Maple Lane">
+            </div>
+            <div class="field">
+              <label>City</label>
+              <input type="text" name="city" value="${escapeAttr(p.city)}" placeholder="Mississauga">
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label>Postal code</label>
+              <input type="text" name="postalCode" value="${escapeAttr(p.postalCode)}" placeholder="L5A 1A1">
+            </div>
+            <div class="field">
+              <label>Home type <span class="required">*</span></label>
+              <select name="homeType" required>
+                <option value="">Select...</option>
+                ${HOME_TYPES.map(t => `<option value="${escapeAttr(t)}" ${p.homeType===t?'selected':''}>${escapeHtml(t)}</option>`).join('')}
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label>Builder / Seller name</label>
+            <input type="text" name="builderName" value="${escapeAttr(p.builderName)}" placeholder="e.g. Mattamy Homes">
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label>Deposit date</label>
+              <input type="date" name="depositDate" value="${escapeAttr(p.depositDate)}">
+              <div class="field-hint">When you paid your initial deposit.</div>
+            </div>
+            <div class="field">
+              <label>Closing date <span class="required">*</span></label>
+              <input type="date" name="closingDate" required value="${escapeAttr(p.closingDate)}">
+              <div class="field-hint">Used to schedule all checklist deadlines.</div>
+            </div>
+          </div>
+          <div class="field">
+            <label>Purchase price (optional)</label>
+            <input type="text" name="purchasePrice" value="${escapeAttr(p.purchasePrice)}" placeholder="e.g. $850,000">
+          </div>
+          <div class="field">
+            <label>Notes</label>
+            <textarea name="notes" placeholder="Anything you want to remember about this property...">${escapeHtml(p.notes)}</textarea>
+          </div>
+          ${isEdit ? '' : `
+            <div class="field" style="background: var(--info-bg); padding: 0.75rem; border-radius: 6px;">
+              <strong>What happens next:</strong> we'll generate a ${u.role === 'builder' ? 'builder' : 'home buyer'} checklist tailored to your closing date with ~${u.role === 'builder' ? BUILDER_CHECKLIST_TEMPLATE.length : BUYER_CHECKLIST_TEMPLATE.length} milestone tasks. You can edit, add, or remove tasks anytime.
+            </div>
+          `}
+          <div class="flex gap-1 mt-2">
+            <button type="submit" class="btn btn-primary">${isEdit ? 'Save changes' : 'Create & generate checklist'}</button>
+            <button type="button" class="btn btn-secondary" data-action="back">Cancel</button>
+          </div>
+        </form>
+      </div>
+    </main>
+  `;
+
+  document.getElementById('purchase-form').addEventListener('submit', e => {
+    e.preventDefault();
+    const fd = new FormData(e.target);
+    const data = Object.fromEntries(fd);
+    if (!data.propertyName || !data.address || !data.homeType || !data.closingDate) {
+      toast('Please fill in all required fields.', 'error');
+      return;
+    }
+    const closingDate = data.closingDate;
+    const depositDate = data.depositDate || todayISO();
+    if (depositDate > closingDate) {
+      toast('Deposit date must be before closing date.', 'error');
+      return;
+    }
+    if (isEdit) {
+      // Preserve existing checklist completion; only regenerate dates if they shifted? Keep existing checklist as-is to preserve state.
+      const oldClosing = existing.closingDate;
+      const oldDeposit = existing.depositDate;
+      Object.assign(existing, data, { depositDate });
+      // If dates changed, offer to reschedule template-based dates
+      if (oldClosing !== closingDate || oldDeposit !== depositDate) {
+        rescheduleChecklist(existing, oldClosing, oldDeposit);
+      }
+      saveDB(state.db);
+      toast('Property updated.', 'success');
+      navigate('/purchase/' + existing.id);
+    } else {
+      const newP = {
+        id: uid(),
+        userId: u.id,
+        ...data,
+        depositDate,
+        closingDate,
+        contacts: [],
+        documents: [],
+        coPurchasers: [],
+        checklist: generateChecklist(u.role, depositDate, closingDate),
+        createdAt: new Date().toISOString(),
+      };
+      state.db.purchases.push(newP);
+      saveDB(state.db);
+      toast(`${u.role === 'builder' ? 'Project' : 'Property'} created with ${newP.checklist.length} checklist items.`, 'success');
+      navigate('/purchase/' + newP.id + '/checklist');
+    }
+  });
+}
+
+function rescheduleChecklist(purchase, oldClosing, oldDeposit) {
+  // Shift template-based items by the same delta. Keep custom items unchanged.
+  const closingDelta = (oldClosing && purchase.closingDate) ? daysBetween(oldClosing, purchase.closingDate) : 0;
+  const depositDelta = (oldDeposit && purchase.depositDate) ? daysBetween(oldDeposit, purchase.depositDate) : 0;
+  const tpl = currentUser().role === 'builder' ? BUILDER_CHECKLIST_TEMPLATE : BUYER_CHECKLIST_TEMPLATE;
+  purchase.checklist.forEach(item => {
+    if (item.custom || !item.dueDate) return;
+    // Find matching template item by title to determine its relativeTo
+    const tplItem = tpl.find(t => t.title === item.title);
+    const ref = tplItem && tplItem.relativeTo === 'deposit' ? 'deposit' : 'closing';
+    const delta = ref === 'deposit' ? depositDelta : closingDelta;
+    if (delta) item.dueDate = addDays(item.dueDate, delta);
+  });
+}
+
+/* ---------- Render: PURCHASE DETAIL ---------- */
+function renderPurchaseDetail() {
+  const u = currentUser();
+  const id = state.route.params.id;
+  const tab = state.route.params.tab || 'overview';
+  const p = getPurchase(id);
+  if (!p || p.userId !== u.id) { navigate('/dashboard'); return; }
+
+  const total = (p.checklist || []).length;
+  const done = (p.checklist || []).filter(i => i.completed).length;
+  const today = todayISO();
+  const overdueCount = (p.checklist || []).filter(i => !i.completed && i.dueDate && i.dueDate < today).length;
+
+  const tabs = [
+    { key: 'overview', label: 'Overview' },
+    { key: 'checklist', label: 'Checklist', count: `${done}/${total}` },
+    { key: 'contacts', label: 'Contacts', count: (p.contacts || []).length },
+    { key: 'documents', label: 'Documents', count: (p.documents || []).length },
+    { key: 'utilities', label: 'Ontario Utilities' },
+    { key: 'sharing', label: 'Sharing', count: (p.coPurchasers || []).length },
+  ];
+
+  document.getElementById('app').innerHTML = `
+    ${renderHeader()}
+    <main class="main">
+      <div class="breadcrumb">
+        <a data-nav="/dashboard">Dashboard</a>
+        <span class="sep">›</span>
+        ${escapeHtml(p.propertyName)}
+      </div>
+      <div class="page-header">
+        <div>
+          <h1>${escapeHtml(p.propertyName)}</h1>
+          <div class="text-muted">${escapeHtml(p.address || '')}${p.city ? ', ' + escapeHtml(p.city) : ''} · <span class="home-type-pill">${escapeHtml(p.homeType)}</span> · Closing ${fmtDate(p.closingDate)}</div>
+          ${overdueCount > 0 ? `<div class="mt-1"><span class="due-pill overdue">${overdueCount} overdue task${overdueCount>1?'s':''}</span></div>` : ''}
+        </div>
+        <div class="page-header-actions">
+          <button class="btn btn-secondary btn-sm" data-action="back">← Back</button>
+          <button class="btn btn-secondary btn-sm" data-nav="/purchase/${p.id}/edit">Edit Details</button>
+          <button class="btn btn-secondary btn-sm" data-nav="/purchase/${p.id}/print">Print / PDF</button>
+          <button class="btn btn-danger btn-sm" data-action="delete-purchase" data-id="${p.id}">Delete</button>
+        </div>
+      </div>
+      <div class="tabs">
+        ${tabs.map(t => `
+          <button class="tab ${tab===t.key?'active':''}" data-nav="/purchase/${p.id}/${t.key}">
+            ${escapeHtml(t.label)}${t.count !== undefined ? `<span class="count">${t.count}</span>` : ''}
+          </button>
+        `).join('')}
+      </div>
+      <div id="tab-body"></div>
+    </main>
+  `;
+
+  const body = document.getElementById('tab-body');
+  switch (tab) {
+    case 'overview': body.innerHTML = renderOverviewTab(p); break;
+    case 'checklist': renderChecklistTab(p); break;
+    case 'contacts': renderContactsTab(p); break;
+    case 'documents': renderDocumentsTab(p); break;
+    case 'utilities': body.innerHTML = renderUtilitiesTab(); break;
+    case 'sharing': renderSharingTab(p); break;
+    default: body.innerHTML = '<p>Unknown tab</p>';
+  }
+}
+
+function renderOverviewTab(p) {
+  const today = todayISO();
+  const total = (p.checklist || []).length;
+  const done = (p.checklist || []).filter(i => i.completed).length;
+  const overdue = (p.checklist || []).filter(i => !i.completed && i.dueDate && i.dueDate < today).length;
+  const dueSoon = (p.checklist || []).filter(i => !i.completed && i.dueDate && daysBetween(today, i.dueDate) >= 0 && daysBetween(today, i.dueDate) <= 14).length;
+  const pct = total ? Math.round(done * 100 / total) : 0;
+  return `
+    <div style="display:grid; grid-template-columns: 2fr 1fr; gap: 1rem;" class="overview-grid">
+      <div class="card">
+        <h3>Property details</h3>
+        <table style="width:100%; font-size:0.95rem;">
+          <tr><td style="color:var(--muted); padding:6px 0;">Address</td><td>${escapeHtml(p.address || '—')}</td></tr>
+          <tr><td style="color:var(--muted); padding:6px 0;">City</td><td>${escapeHtml(p.city || '—')}</td></tr>
+          <tr><td style="color:var(--muted); padding:6px 0;">Postal code</td><td>${escapeHtml(p.postalCode || '—')}</td></tr>
+          <tr><td style="color:var(--muted); padding:6px 0;">Home type</td><td>${escapeHtml(p.homeType || '—')}</td></tr>
+          <tr><td style="color:var(--muted); padding:6px 0;">Builder/Seller</td><td>${escapeHtml(p.builderName || '—')}</td></tr>
+          <tr><td style="color:var(--muted); padding:6px 0;">Deposit date</td><td>${fmtDate(p.depositDate)}</td></tr>
+          <tr><td style="color:var(--muted); padding:6px 0;">Closing date</td><td>${fmtDate(p.closingDate)}</td></tr>
+          <tr><td style="color:var(--muted); padding:6px 0;">Purchase price</td><td>${escapeHtml(p.purchasePrice || '—')}</td></tr>
+        </table>
+        ${p.notes ? `<div style="margin-top:1rem; padding-top:1rem; border-top:1px solid var(--border);"><strong>Notes:</strong><div style="white-space:pre-wrap; margin-top:4px;">${escapeHtml(p.notes)}</div></div>` : ''}
+      </div>
+      <div>
+        <div class="card">
+          <h3>Progress</h3>
+          <div style="font-size:2rem; font-weight:700; color:var(--primary);">${pct}%</div>
+          <div class="text-muted text-sm">${done} of ${total} tasks complete</div>
+          <div class="progress-bar mt-1"><div class="progress-fill" style="width:${pct}%"></div></div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.5rem; margin-top:1rem;">
+            <div><div class="text-xs text-muted">Overdue</div><div style="font-size:1.25rem; font-weight:700; color:var(--danger);">${overdue}</div></div>
+            <div><div class="text-xs text-muted">Due in 14d</div><div style="font-size:1.25rem; font-weight:700; color:var(--warning);">${dueSoon}</div></div>
+          </div>
+          <button class="btn btn-primary btn-block mt-2" data-nav="/purchase/${p.id}/checklist">Open checklist</button>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+/* ---------- Render: CHECKLIST TAB ---------- */
+function renderChecklistTab(p) {
+  const tabBody = document.getElementById('tab-body');
+  const today = todayISO();
+
+  // Collect categories and apply filters from query
+  const filterCategory = state.route.query.cat || 'all';
+  const filterStatus = state.route.query.status || 'all'; // all | open | done | overdue | soon
+  const search = (state.route.query.q || '').toLowerCase();
+
+  let items = [...(p.checklist || [])];
+  if (filterCategory !== 'all') items = items.filter(i => i.category === filterCategory);
+  if (search) items = items.filter(i => i.title.toLowerCase().includes(search) || (i.description||'').toLowerCase().includes(search));
+  items = items.filter(i => {
+    if (filterStatus === 'open') return !i.completed;
+    if (filterStatus === 'done') return i.completed;
+    if (filterStatus === 'overdue') return !i.completed && i.dueDate && i.dueDate < today;
+    if (filterStatus === 'soon') return !i.completed && i.dueDate && daysBetween(today, i.dueDate) >= 0 && daysBetween(today, i.dueDate) <= 14;
+    return true;
+  });
+
+  // Sort by due date (nulls last), then by title
+  items.sort((a, b) => {
+    if (a.dueDate && b.dueDate) return a.dueDate.localeCompare(b.dueDate);
+    if (a.dueDate) return -1;
+    if (b.dueDate) return 1;
+    return a.title.localeCompare(b.title);
+  });
+
+  const categories = Array.from(new Set((p.checklist || []).map(i => i.category))).sort();
+
+  const grouped = {};
+  items.forEach(i => {
+    (grouped[i.category] = grouped[i.category] || []).push(i);
+  });
+
+  tabBody.innerHTML = `
+    <div class="checklist-controls no-print">
+      <input type="search" placeholder="Search tasks..." id="ch-search" value="${escapeAttr(search)}" style="flex:1; min-width:180px;">
+      <select id="ch-cat">
+        <option value="all">All categories</option>
+        ${categories.map(c => `<option value="${escapeAttr(c)}" ${filterCategory===c?'selected':''}>${escapeHtml(c)}</option>`).join('')}
+      </select>
+      <select id="ch-status">
+        <option value="all" ${filterStatus==='all'?'selected':''}>All statuses</option>
+        <option value="open" ${filterStatus==='open'?'selected':''}>Open only</option>
+        <option value="done" ${filterStatus==='done'?'selected':''}>Completed only</option>
+        <option value="overdue" ${filterStatus==='overdue'?'selected':''}>Overdue</option>
+        <option value="soon" ${filterStatus==='soon'?'selected':''}>Due in 14 days</option>
+      </select>
+      <button class="btn btn-primary btn-sm" data-action="add-task">+ Add custom task</button>
+    </div>
+    ${items.length === 0 ? `<div class="empty"><h3>No tasks match your filters</h3></div>` : `
+      ${Object.keys(grouped).sort().map(cat => `
+        <div class="checklist-section">
+          <div class="checklist-section-header">
+            <span>${escapeHtml(cat)}</span>
+            <span class="text-sm" style="opacity:0.85;">${grouped[cat].filter(i=>i.completed).length}/${grouped[cat].length}</span>
+          </div>
+          ${grouped[cat].map(item => renderChecklistItem(p, item)).join('')}
+        </div>
+      `).join('')}
+    `}
+  `;
+
+  // Wire up controls
+  const update = () => {
+    const q = document.getElementById('ch-search').value.trim();
+    const cat = document.getElementById('ch-cat').value;
+    const status = document.getElementById('ch-status').value;
+    const params = new URLSearchParams();
+    if (q) params.set('q', q);
+    if (cat !== 'all') params.set('cat', cat);
+    if (status !== 'all') params.set('status', status);
+    const qs = params.toString();
+    location.hash = `#/purchase/${p.id}/checklist${qs ? '?' + qs : ''}`;
+  };
+  document.getElementById('ch-search').addEventListener('input', debounce(update, 300));
+  document.getElementById('ch-cat').addEventListener('change', update);
+  document.getElementById('ch-status').addEventListener('change', update);
+}
+
+function renderChecklistItem(p, item) {
+  const today = todayISO();
+  const days = item.dueDate ? daysBetween(today, item.dueDate) : null;
+  const isOverdue = !item.completed && item.dueDate && days < 0;
+  const isSoon = !item.completed && item.dueDate && days >= 0 && days <= 7;
+  let pillClass = '', pillText = '';
+  if (item.completed) { pillClass = 'done'; pillText = 'Done ' + (item.completedAt ? '· ' + fmtDate(item.completedAt.slice(0,10)) : ''); }
+  else if (item.dueDate) {
+    if (days < 0) { pillClass = 'overdue'; pillText = `Overdue ${Math.abs(days)}d · ${fmtDate(item.dueDate)}`; }
+    else if (days === 0) { pillClass = 'soon'; pillText = `Due today · ${fmtDate(item.dueDate)}`; }
+    else if (days <= 14) { pillClass = 'soon'; pillText = `In ${days}d · ${fmtDate(item.dueDate)}`; }
+    else { pillClass = ''; pillText = `${fmtDate(item.dueDate)}`; }
+  } else {
+    pillText = 'No due date';
+  }
+  return `
+    <div class="checklist-item ${item.completed?'completed':''} ${isOverdue?'overdue':''} ${isSoon?'due-soon':''}" data-item="${item.id}">
+      <input type="checkbox" ${item.completed?'checked':''} data-action="toggle-task" data-purchase="${p.id}" data-item="${item.id}">
+      <div class="item-body">
+        <div class="item-title">${escapeHtml(item.title)}</div>
+        ${item.description ? `<div class="item-desc">${escapeHtml(item.description)}</div>` : ''}
+        ${item.notes ? `<div class="item-desc"><em>Notes: ${escapeHtml(item.notes)}</em></div>` : ''}
+        <div class="item-meta">
+          <span class="due-pill ${pillClass}">${escapeHtml(pillText)}</span>
+          <span class="category-pill">${escapeHtml(item.category)}</span>
+          ${item.custom ? `<span class="text-xs text-muted">Custom</span>` : ''}
+        </div>
+        ${(() => {
+          const links = substituteLinks(item.links, p);
+          if (!links.length) return '';
+          return `<div class="item-links">${links.map(l => `<a class="item-link-chip" href="${escapeAttr(l.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(l.label)} ↗</a>`).join('')}</div>`;
+        })()}
+      </div>
+      <div class="item-actions no-print">
+        <button class="btn btn-secondary btn-sm" data-action="edit-task" data-purchase="${p.id}" data-item="${item.id}">Edit</button>
+        <button class="btn btn-ghost btn-sm" data-action="delete-task" data-purchase="${p.id}" data-item="${item.id}" title="Delete">✕</button>
+      </div>
+    </div>
+  `;
+}
+
+/* ---------- Render: CONTACTS TAB ---------- */
+function renderContactsTab(p) {
+  const body = document.getElementById('tab-body');
+  body.innerHTML = `
+    <div class="page-header" style="margin-bottom:1rem;">
+      <h2 style="margin:0;">Contacts</h2>
+      <button class="btn btn-primary" data-action="add-contact">+ Add Contact</button>
+    </div>
+    ${(p.contacts || []).length === 0 ? `
+      <div class="empty">
+        <div class="empty-icon">📇</div>
+        <h3>No contacts yet</h3>
+        <p>Add your lawyer, mortgage broker, inspector, builder, and others involved in this purchase.</p>
+        <button class="btn btn-primary" data-action="add-contact">+ Add Contact</button>
+      </div>
+    ` : (p.contacts || []).map(c => `
+      <div class="contact-card">
+        <div class="contact-card-header">
+          <div>
+            <span class="contact-type">${escapeHtml(c.type)}</span>
+            <div class="contact-name">${escapeHtml(c.name)}</div>
+            ${c.company ? `<div class="contact-detail">${escapeHtml(c.company)}</div>` : ''}
+            ${c.phone ? `<div class="contact-detail">📞 <a href="tel:${escapeAttr(c.phone)}">${escapeHtml(c.phone)}</a></div>` : ''}
+            ${c.email ? `<div class="contact-detail">✉️ <a href="mailto:${escapeAttr(c.email)}">${escapeHtml(c.email)}</a></div>` : ''}
+            ${c.notes ? `<div class="contact-detail" style="margin-top:6px;">${escapeHtml(c.notes)}</div>` : ''}
+          </div>
+          <div class="flex gap-1 no-print">
+            <button class="btn btn-secondary btn-sm" data-action="edit-contact" data-id="${c.id}">Edit</button>
+            <button class="btn btn-ghost btn-sm" data-action="delete-contact" data-id="${c.id}">✕</button>
+          </div>
+        </div>
+      </div>
+    `).join('')}
+  `;
+}
+
+/* ---------- Render: DOCUMENTS TAB ---------- */
+function renderDocumentsTab(p) {
+  const body = document.getElementById('tab-body');
+  const totalBytes = (p.documents || []).reduce((s, d) => s + (d.size || 0), 0);
+  const pct = Math.min(100, Math.round(totalBytes * 100 / MAX_TOTAL_DOC_BYTES));
+  const fillClass = pct > 90 ? 'danger' : pct > 70 ? 'warn' : '';
+  body.innerHTML = `
+    <div class="card">
+      <h3>Document storage</h3>
+      <div class="text-sm text-muted">${bytesToReadable(totalBytes)} of ${bytesToReadable(MAX_TOTAL_DOC_BYTES)} used (${pct}%) — limit per file: ${bytesToReadable(MAX_DOC_BYTES)}</div>
+      <div class="storage-bar"><div class="storage-bar-fill ${fillClass}" style="width:${pct}%"></div></div>
+      <div class="upload-area mt-2" id="upload-area">
+        <p style="margin:0 0 0.5rem;"><strong>Upload documents</strong></p>
+        <p class="text-sm text-muted" style="margin:0 0 0.75rem;">Drag &amp; drop files here, or click to choose. Recommended categories: Agreement of Purchase &amp; Sale, material selections, floor plans, insurance binder, mortgage commitment.</p>
+        <input type="file" id="file-input" multiple style="display:none;">
+        <button class="btn btn-primary" id="upload-btn">Choose Files</button>
+      </div>
+    </div>
+    ${(p.documents || []).length === 0 ? `
+      <div class="empty"><div class="empty-icon">📄</div><h3>No documents yet</h3><p>Upload anything you'd want at your lawyer or builder meetings.</p></div>
+    ` : `
+      <div class="doc-list">
+        ${(p.documents || []).map(d => {
+          const ext = (d.name.split('.').pop() || '').toUpperCase().slice(0,4);
+          return `
+            <div class="doc-card">
+              <div class="doc-card-icon">${escapeHtml(ext)}</div>
+              <div class="doc-card-name">${escapeHtml(d.name)}</div>
+              <div class="doc-card-meta">${escapeHtml(d.category || 'Other')} · ${bytesToReadable(d.size || 0)} · ${fmtDate((d.uploadedAt || '').slice(0,10))}</div>
+              <div class="doc-card-actions">
+                <button class="btn btn-secondary btn-sm" data-action="download-doc" data-id="${d.id}">Download</button>
+                <button class="btn btn-ghost btn-sm" data-action="delete-doc" data-id="${d.id}">✕</button>
+              </div>
+            </div>
+          `;
+        }).join('')}
+      </div>
+    `}
+  `;
+
+  const input = document.getElementById('file-input');
+  document.getElementById('upload-btn').addEventListener('click', () => input.click());
+  input.addEventListener('change', e => handleFileUpload(p, e.target.files));
+  const area = document.getElementById('upload-area');
+  ['dragenter','dragover'].forEach(ev => area.addEventListener(ev, e => { e.preventDefault(); area.classList.add('drag-over'); }));
+  ['dragleave','drop'].forEach(ev => area.addEventListener(ev, e => { e.preventDefault(); area.classList.remove('drag-over'); }));
+  area.addEventListener('drop', e => handleFileUpload(p, e.dataTransfer.files));
+}
+
+async function handleFileUpload(p, fileList) {
+  const files = Array.from(fileList || []);
+  if (!files.length) return;
+  const currentTotal = (p.documents || []).reduce((s, d) => s + (d.size || 0), 0);
+  let added = 0, skipped = 0, projected = currentTotal;
+  for (const f of files) {
+    if (f.size > MAX_DOC_BYTES) { toast(`"${f.name}" exceeds the ${bytesToReadable(MAX_DOC_BYTES)} per-file limit.`, 'error'); skipped++; continue; }
+    if (projected + f.size > MAX_TOTAL_DOC_BYTES) { toast(`Storage budget exceeded — skipped "${f.name}".`, 'error'); skipped++; continue; }
+    try {
+      const dataUrl = await fileToDataUrl(f);
+      const category = await pickCategory(f.name);
+      if (category === null) { skipped++; continue; }
+      p.documents.push({
+        id: uid(),
+        name: f.name,
+        size: f.size,
+        type: f.type || 'application/octet-stream',
+        category,
+        dataUrl,
+        uploadedAt: new Date().toISOString(),
+      });
+      projected += f.size;
+      added++;
+    } catch (e) {
+      console.error(e);
+      toast(`Failed to read "${f.name}".`, 'error');
+      skipped++;
+    }
+  }
+  saveDB(state.db);
+  if (added) toast(`${added} file${added>1?'s':''} uploaded.`, 'success');
+  renderDocumentsTab(p);
+}
+
+function fileToDataUrl(file) {
+  return new Promise((resolve, reject) => {
+    const r = new FileReader();
+    r.onload = () => resolve(r.result);
+    r.onerror = reject;
+    r.readAsDataURL(file);
+  });
+}
+
+async function pickCategory(filename) {
+  const cats = ['Agreement of Purchase & Sale', 'Material Selections', 'Floor Plans / Designs', 'Insurance', 'Mortgage', 'Inspection / PDI', 'Closing Documents', 'Tarion / Warranty', 'Receipts', 'Other'];
+  return new Promise(resolve => {
+    const root = document.getElementById('modal-root');
+    root.innerHTML = `
+      <div class="modal-backdrop" data-close>
+        <div class="modal" role="dialog">
+          <div class="modal-header"><h3>Categorize "${escapeHtml(filename)}"</h3><button class="modal-close" data-close>×</button></div>
+          <div class="modal-body">
+            <div class="field"><label>Category</label>
+              <select id="cat-select">${cats.map(c => `<option value="${escapeAttr(c)}">${escapeHtml(c)}</option>`).join('')}</select>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button class="btn btn-secondary" data-close>Cancel</button>
+            <button class="btn btn-primary" id="cat-ok">Save</button>
+          </div>
+        </div>
+      </div>`;
+    document.getElementById('cat-ok').addEventListener('click', () => {
+      const v = document.getElementById('cat-select').value;
+      root.innerHTML = '';
+      resolve(v);
+    });
+    root.querySelectorAll('[data-close]').forEach(el => el.addEventListener('click', e => {
+      if (e.target.matches('[data-close]')) { root.innerHTML = ''; resolve(null); }
+    }));
+  });
+}
+
+/* ---------- Render: UTILITIES TAB ---------- */
+function renderUtilitiesTab() {
+  return `
+    <div class="card">
+      <p class="text-sm text-muted">All providers below operate in Ontario, Canada. Use these links to set up service transfers and required government registrations before and after closing.</p>
+    </div>
+    ${Object.entries(ONTARIO_UTILITIES).map(([section, list]) => `
+      <div class="utility-section">
+        <h3>${escapeHtml(section)}</h3>
+        <div class="utility-list">
+          ${list.map(item => `
+            <a class="utility-link" href="${escapeAttr(item.url)}" target="_blank" rel="noopener noreferrer">
+              <div class="utility-link-name">${escapeHtml(item.name)} ↗</div>
+              <div class="utility-link-area">${escapeHtml(item.area)}</div>
+              <div class="utility-link-url">${escapeHtml(item.url)}</div>
+            </a>
+          `).join('')}
+        </div>
+      </div>
+    `).join('')}
+  `;
+}
+
+/* ---------- Render: SHARING TAB ---------- */
+function renderSharingTab(p) {
+  const body = document.getElementById('tab-body');
+  body.innerHTML = `
+    <div class="card">
+      <h3>Co-purchasers, spouse &amp; partners</h3>
+      <p class="text-sm text-muted">Add the people involved in this purchase. Their contact info will appear on the printed checklist and on this property.</p>
+      <p class="text-sm" style="background: var(--info-bg); padding: 0.6rem; border-radius: 6px;">
+        <strong>Live sharing:</strong> Real-time multi-device sharing requires the hosted version. For now, you can <button class="btn btn-ghost btn-sm" style="padding:0;" data-action="export-purchase" data-id="${p.id}">export this property as a file</button> and have your co-purchaser <button class="btn btn-ghost btn-sm" style="padding:0;" data-action="import-data">import it</button> on their copy of the app.
+      </p>
+      <button class="btn btn-primary mt-1" data-action="add-copurchaser">+ Add Co-Purchaser / Spouse</button>
+    </div>
+    ${(p.coPurchasers || []).length === 0 ? `
+      <div class="empty"><div class="empty-icon">👥</div><h3>No co-purchasers added</h3></div>
+    ` : (p.coPurchasers || []).map(cp => `
+      <div class="copurchaser-card">
+        <div>
+          <div><strong>${escapeHtml(cp.name)}</strong> <span class="relationship-pill">${escapeHtml(cp.relationship)}</span></div>
+          ${cp.email ? `<div class="text-sm">✉️ <a href="mailto:${escapeAttr(cp.email)}">${escapeHtml(cp.email)}</a></div>` : ''}
+          ${cp.phone ? `<div class="text-sm">📞 <a href="tel:${escapeAttr(cp.phone)}">${escapeHtml(cp.phone)}</a></div>` : ''}
+          ${cp.notes ? `<div class="text-sm text-muted mt-1">${escapeHtml(cp.notes)}</div>` : ''}
+        </div>
+        <div class="flex gap-1 no-print">
+          <button class="btn btn-secondary btn-sm" data-action="edit-copurchaser" data-id="${cp.id}">Edit</button>
+          <button class="btn btn-ghost btn-sm" data-action="delete-copurchaser" data-id="${cp.id}">✕</button>
+        </div>
+      </div>
+    `).join('')}
+  `;
+}
+
+/* ---------- Render: PRINT VIEW ---------- */
+function renderPrintView() {
+  const u = currentUser();
+  const id = state.route.params.id;
+  const p = getPurchase(id);
+  if (!p || p.userId !== u.id) { navigate('/dashboard'); return; }
+
+  const today = todayISO();
+  const grouped = {};
+  (p.checklist || []).forEach(i => { (grouped[i.category] = grouped[i.category] || []).push(i); });
+  Object.values(grouped).forEach(arr => arr.sort((a,b) => (a.dueDate||'').localeCompare(b.dueDate||'')));
+
+  document.getElementById('app').innerHTML = `
+    ${renderHeader()}
+    <main class="main">
+      <div class="page-header no-print">
+        <h1>Printable view — ${escapeHtml(p.propertyName)}</h1>
+        <div class="page-header-actions">
+          <button class="btn btn-secondary" data-action="back">← Back</button>
+          <button class="btn btn-primary" onclick="window.print()">Print or Save as PDF</button>
+        </div>
+      </div>
+      <div class="card">
+        <p class="text-sm text-muted no-print">Use your browser's print dialog and choose "Save as PDF" to export.</p>
+        <h1 style="margin-bottom:0.25rem;">${escapeHtml(p.propertyName)}</h1>
+        <p class="text-muted">${escapeHtml(p.address || '')}${p.city ? ', ' + escapeHtml(p.city) : ''}${p.postalCode ? ' ' + escapeHtml(p.postalCode) : ''}</p>
+        <table style="width:100%; font-size:0.95rem; margin-bottom:1rem;">
+          <tr><td style="color:var(--muted); padding:4px 0; width:160px;">Home type</td><td>${escapeHtml(p.homeType || '—')}</td></tr>
+          <tr><td style="color:var(--muted); padding:4px 0;">Builder/Seller</td><td>${escapeHtml(p.builderName || '—')}</td></tr>
+          <tr><td style="color:var(--muted); padding:4px 0;">Deposit date</td><td>${fmtDate(p.depositDate)}</td></tr>
+          <tr><td style="color:var(--muted); padding:4px 0;">Closing date</td><td><strong>${fmtDate(p.closingDate)}</strong></td></tr>
+          <tr><td style="color:var(--muted); padding:4px 0;">Owner</td><td>${escapeHtml(u.name)} (${escapeHtml(u.email)})</td></tr>
+          <tr><td style="color:var(--muted); padding:4px 0;">Printed</td><td>${fmtDate(today)}</td></tr>
+        </table>
+
+        ${(p.coPurchasers || []).length ? `
+          <h3>Co-Purchasers</h3>
+          <table style="width:100%; font-size:0.9rem; border-collapse:collapse; margin-bottom:1rem;">
+            <thead><tr style="background:#f0ece2;"><th style="text-align:left; padding:6px;">Name</th><th style="text-align:left; padding:6px;">Relationship</th><th style="text-align:left; padding:6px;">Phone</th><th style="text-align:left; padding:6px;">Email</th></tr></thead>
+            <tbody>
+            ${(p.coPurchasers).map(cp => `<tr style="border-top:1px solid #ddd;"><td style="padding:6px;">${escapeHtml(cp.name)}</td><td style="padding:6px;">${escapeHtml(cp.relationship)}</td><td style="padding:6px;">${escapeHtml(cp.phone||'—')}</td><td style="padding:6px;">${escapeHtml(cp.email||'—')}</td></tr>`).join('')}
+            </tbody>
+          </table>
+        ` : ''}
+
+        ${(p.contacts || []).length ? `
+          <h3>Contacts</h3>
+          <table style="width:100%; font-size:0.9rem; border-collapse:collapse; margin-bottom:1rem;">
+            <thead><tr style="background:#f0ece2;"><th style="text-align:left; padding:6px;">Type</th><th style="text-align:left; padding:6px;">Name</th><th style="text-align:left; padding:6px;">Company</th><th style="text-align:left; padding:6px;">Phone</th><th style="text-align:left; padding:6px;">Email</th></tr></thead>
+            <tbody>
+            ${(p.contacts).map(c => `<tr style="border-top:1px solid #ddd;"><td style="padding:6px;">${escapeHtml(c.type)}</td><td style="padding:6px;">${escapeHtml(c.name)}</td><td style="padding:6px;">${escapeHtml(c.company||'—')}</td><td style="padding:6px;">${escapeHtml(c.phone||'—')}</td><td style="padding:6px;">${escapeHtml(c.email||'—')}</td></tr>`).join('')}
+            </tbody>
+          </table>
+        ` : ''}
+
+        <h3 style="margin-top:1.5rem;">Closing Checklist</h3>
+        ${Object.keys(grouped).sort().map(cat => `
+          <div style="margin-bottom:1rem;">
+            <h4 style="background:#1e3a5f; color:white; padding:6px 10px; margin:0 0 6px 0; border-radius:4px;">${escapeHtml(cat)}</h4>
+            <table style="width:100%; font-size:0.88rem; border-collapse:collapse;">
+              <thead><tr style="background:#f0ece2;"><th style="text-align:left; padding:6px; width:40px;">Done</th><th style="text-align:left; padding:6px; width:100px;">Due</th><th style="text-align:left; padding:6px;">Task</th></tr></thead>
+              <tbody>
+                ${grouped[cat].map(i => `
+                  <tr style="border-top:1px solid #ddd; ${i.completed?'background:#e6f3ec;':''}">
+                    <td style="padding:6px; text-align:center;">${i.completed ? '☑' : '☐'}</td>
+                    <td style="padding:6px; ${!i.completed && i.dueDate && i.dueDate < today ? 'color:#b91c1c; font-weight:bold;' : ''}">${i.dueDate ? fmtDate(i.dueDate) : '—'}</td>
+                    <td style="padding:6px;"><strong>${escapeHtml(i.title)}</strong>${i.description ? `<div style="color:#555; font-size:0.82rem;">${escapeHtml(i.description)}</div>` : ''}${i.notes ? `<div style="color:#555; font-size:0.82rem;"><em>Notes: ${escapeHtml(i.notes)}</em></div>` : ''}</td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        `).join('')}
+
+        ${p.notes ? `<h3>Notes</h3><div style="white-space:pre-wrap;">${escapeHtml(p.notes)}</div>` : ''}
+
+        <p class="text-xs text-muted" style="margin-top:2rem; text-align:center;">Generated by ClosingCompass on ${fmtDate(today)}</p>
+      </div>
+    </main>
+  `;
+}
+
+/* ---------- Modals: Contact, Co-purchaser, Custom Task ---------- */
+async function openContactModal(p, existing) {
+  const c = existing || { type: 'Lawyer', name: '', company: '', phone: '', email: '', notes: '' };
+  const root = document.getElementById('modal-root');
+  root.innerHTML = `
+    <div class="modal-backdrop" data-close>
+      <div class="modal">
+        <div class="modal-header"><h3>${existing ? 'Edit' : 'Add'} Contact</h3><button class="modal-close" data-close>×</button></div>
+        <div class="modal-body">
+          <form id="contact-form">
+            <div class="field"><label>Type <span class="required">*</span></label>
+              <select name="type" required>${CONTACT_TYPES.map(t => `<option ${c.type===t?'selected':''}>${escapeHtml(t)}</option>`).join('')}</select>
+            </div>
+            <div class="field"><label>Name <span class="required">*</span></label><input type="text" name="name" required value="${escapeAttr(c.name)}"></div>
+            <div class="field"><label>Company / Firm</label><input type="text" name="company" value="${escapeAttr(c.company)}"></div>
+            <div class="field-row">
+              <div class="field"><label>Phone</label><input type="tel" name="phone" value="${escapeAttr(c.phone)}"></div>
+              <div class="field"><label>Email</label><input type="email" name="email" value="${escapeAttr(c.email)}"></div>
+            </div>
+            <div class="field"><label>Notes</label><textarea name="notes">${escapeHtml(c.notes)}</textarea></div>
+          </form>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" data-close>Cancel</button>
+          <button class="btn btn-primary" id="contact-save">${existing ? 'Save changes' : 'Add contact'}</button>
+        </div>
+      </div>
+    </div>`;
+  return new Promise(resolve => {
+    document.getElementById('contact-save').addEventListener('click', () => {
+      const fd = new FormData(document.getElementById('contact-form'));
+      const data = Object.fromEntries(fd);
+      if (!data.name) { toast('Name is required.', 'error'); return; }
+      if (existing) {
+        Object.assign(existing, data);
+      } else {
+        p.contacts = p.contacts || [];
+        p.contacts.push({ id: uid(), ...data });
+      }
+      saveDB(state.db);
+      root.innerHTML = '';
+      resolve(true);
+    });
+    root.querySelectorAll('[data-close]').forEach(el => el.addEventListener('click', e => {
+      if (e.target.matches('[data-close]')) { root.innerHTML = ''; resolve(false); }
+    }));
+  });
+}
+
+async function openCopurchaserModal(p, existing) {
+  const cp = existing || { name: '', relationship: 'Spouse', phone: '', email: '', notes: '' };
+  const root = document.getElementById('modal-root');
+  root.innerHTML = `
+    <div class="modal-backdrop" data-close>
+      <div class="modal">
+        <div class="modal-header"><h3>${existing ? 'Edit' : 'Add'} Co-Purchaser</h3><button class="modal-close" data-close>×</button></div>
+        <div class="modal-body">
+          <form id="cp-form">
+            <div class="field"><label>Name <span class="required">*</span></label><input type="text" name="name" required value="${escapeAttr(cp.name)}"></div>
+            <div class="field"><label>Relationship <span class="required">*</span></label>
+              <select name="relationship" required>${RELATIONSHIPS.map(r => `<option ${cp.relationship===r?'selected':''}>${escapeHtml(r)}</option>`).join('')}</select>
+            </div>
+            <div class="field-row">
+              <div class="field"><label>Phone</label><input type="tel" name="phone" value="${escapeAttr(cp.phone)}"></div>
+              <div class="field"><label>Email</label><input type="email" name="email" value="${escapeAttr(cp.email)}"></div>
+            </div>
+            <div class="field"><label>Notes</label><textarea name="notes">${escapeHtml(cp.notes)}</textarea></div>
+          </form>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" data-close>Cancel</button>
+          <button class="btn btn-primary" id="cp-save">${existing ? 'Save' : 'Add'}</button>
+        </div>
+      </div>
+    </div>`;
+  return new Promise(resolve => {
+    document.getElementById('cp-save').addEventListener('click', () => {
+      const fd = new FormData(document.getElementById('cp-form'));
+      const data = Object.fromEntries(fd);
+      if (!data.name) { toast('Name is required.', 'error'); return; }
+      if (existing) Object.assign(existing, data);
+      else { p.coPurchasers = p.coPurchasers || []; p.coPurchasers.push({ id: uid(), ...data }); }
+      saveDB(state.db);
+      root.innerHTML = '';
+      resolve(true);
+    });
+    root.querySelectorAll('[data-close]').forEach(el => el.addEventListener('click', e => {
+      if (e.target.matches('[data-close]')) { root.innerHTML = ''; resolve(false); }
+    }));
+  });
+}
+
+async function openTaskModal(p, existing) {
+  const item = existing || { title: '', description: '', category: 'Other', dueDate: '', notes: '', custom: true };
+  const cats = Array.from(new Set([...(p.checklist || []).map(i => i.category), 'Legal','Mortgage','Insurance','Builder','Utilities','Address','Moving','Closing','Inspection','Security','Other'])).sort();
+  const root = document.getElementById('modal-root');
+  root.innerHTML = `
+    <div class="modal-backdrop" data-close>
+      <div class="modal">
+        <div class="modal-header"><h3>${existing ? 'Edit Task' : 'Add Custom Task'}</h3><button class="modal-close" data-close>×</button></div>
+        <div class="modal-body">
+          <form id="task-form">
+            <div class="field"><label>Task title <span class="required">*</span></label><input type="text" name="title" required value="${escapeAttr(item.title)}"></div>
+            <div class="field"><label>Description</label><textarea name="description">${escapeHtml(item.description)}</textarea></div>
+            <div class="field-row">
+              <div class="field"><label>Category</label>
+                <select name="category">${cats.map(c => `<option ${item.category===c?'selected':''}>${escapeHtml(c)}</option>`).join('')}</select>
+              </div>
+              <div class="field"><label>Due date</label><input type="date" name="dueDate" value="${escapeAttr(item.dueDate || '')}"></div>
+            </div>
+            <div class="field"><label>My notes</label><textarea name="notes" placeholder="Personal notes (only you see these)">${escapeHtml(item.notes)}</textarea></div>
+          </form>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" data-close>Cancel</button>
+          <button class="btn btn-primary" id="task-save">${existing ? 'Save' : 'Add task'}</button>
+        </div>
+      </div>
+    </div>`;
+  return new Promise(resolve => {
+    document.getElementById('task-save').addEventListener('click', () => {
+      const fd = new FormData(document.getElementById('task-form'));
+      const data = Object.fromEntries(fd);
+      if (!data.title) { toast('Title required.', 'error'); return; }
+      if (existing) Object.assign(existing, data);
+      else { p.checklist.push({ id: uid(), completed: false, completedAt: null, custom: true, ...data }); }
+      saveDB(state.db);
+      root.innerHTML = '';
+      resolve(true);
+    });
+    root.querySelectorAll('[data-close]').forEach(el => el.addEventListener('click', e => {
+      if (e.target.matches('[data-close]')) { root.innerHTML = ''; resolve(false); }
+    }));
+  });
+}
+
+/* ---------- Import / Export ---------- */
+function downloadFile(filename, content, mime = 'application/json') {
+  const blob = new Blob([content], { type: mime });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(() => { URL.revokeObjectURL(url); a.remove(); }, 0);
+}
+function exportPurchase(p) {
+  const payload = { type: 'closingcompass-purchase', version: 1, exportedAt: new Date().toISOString(), purchase: { ...p, userId: undefined } };
+  downloadFile(`${p.propertyName.replace(/[^a-z0-9]+/gi,'_')}_closingcompass.json`, JSON.stringify(payload, null, 2));
+}
+function exportAll() {
+  const u = currentUser();
+  const purchases = userPurchases().map(p => ({ ...p, userId: undefined }));
+  const payload = { type: 'closingcompass-export', version: 1, exportedAt: new Date().toISOString(), user: { name: u.name, email: u.email, role: u.role }, purchases };
+  downloadFile(`closingcompass_${u.email.replace(/[^a-z0-9]+/gi,'_')}.json`, JSON.stringify(payload, null, 2));
+}
+async function importDataFlow() {
+  const input = document.createElement('input');
+  input.type = 'file';
+  input.accept = '.json,application/json';
+  input.onchange = async () => {
+    const file = input.files[0];
+    if (!file) return;
+    try {
+      const txt = await file.text();
+      const data = JSON.parse(txt);
+      const u = currentUser();
+      let added = 0;
+      const importPurchase = pp => {
+        const np = { ...pp, id: uid(), userId: u.id, createdAt: pp.createdAt || new Date().toISOString() };
+        // Reassign IDs on nested arrays to avoid collisions
+        np.checklist = (np.checklist || []).map(i => ({ ...i, id: uid() }));
+        np.contacts = (np.contacts || []).map(c => ({ ...c, id: uid() }));
+        np.documents = (np.documents || []).map(d => ({ ...d, id: uid() }));
+        np.coPurchasers = (np.coPurchasers || []).map(c => ({ ...c, id: uid() }));
+        state.db.purchases.push(np);
+        added++;
+      };
+      if (data.type === 'closingcompass-purchase' && data.purchase) importPurchase(data.purchase);
+      else if (data.type === 'closingcompass-export' && Array.isArray(data.purchases)) data.purchases.forEach(importPurchase);
+      else { toast('Unrecognized file format.', 'error'); return; }
+      saveDB(state.db);
+      toast(`Imported ${added} ${added===1?'property':'properties'}.`, 'success');
+      render();
+    } catch (e) {
+      console.error(e);
+      toast('Failed to read import file.', 'error');
+    }
+  };
+  input.click();
+}
+
+/* ---------- Debounce ---------- */
+function debounce(fn, ms) { let t; return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); }; }
+
+/* ---------- Global event delegation ---------- */
+document.addEventListener('click', async e => {
+  const navEl = e.target.closest('[data-nav]');
+  if (navEl) { navigate(navEl.dataset.nav); return; }
+  const actionEl = e.target.closest('[data-action]');
+  if (!actionEl) return;
+  const action = actionEl.dataset.action;
+  const u = currentUser();
+
+  if (action === 'logout') {
+    clearSession();
+    state.session = null;
+    navigate('/login');
+    toast('Signed out.', 'success');
+    return;
+  }
+  if (action === 'back') { goBack(); return; }
+  if (action === 'export-all') { exportAll(); return; }
+  if (action === 'import-data') { importDataFlow(); return; }
+
+  // Purchase-scoped
+  const pageId = state.route.params.id;
+  const p = pageId ? getPurchase(pageId) : null;
+  if (!p && ['delete-purchase','export-purchase','toggle-task','edit-task','delete-task','add-task','add-contact','edit-contact','delete-contact','add-copurchaser','edit-copurchaser','delete-copurchaser','download-doc','delete-doc'].includes(action)) {
+    // resolve from button data
+  }
+
+  if (action === 'delete-purchase') {
+    const targetP = p || getPurchase(actionEl.dataset.id);
+    if (!targetP) return;
+    const ok = await confirmTyped(`Delete "${targetP.propertyName}" and its entire checklist, contacts, documents, and shared info? This cannot be undone.`, 'DELETE', { confirmText: 'Delete forever' });
+    if (!ok) return;
+    state.db.purchases = state.db.purchases.filter(x => x.id !== targetP.id);
+    saveDB(state.db);
+    toast(`"${targetP.propertyName}" deleted.`, 'success');
+    navigate('/dashboard');
+    return;
+  }
+
+  if (action === 'export-purchase') {
+    const targetP = p || getPurchase(actionEl.dataset.id);
+    if (targetP) exportPurchase(targetP);
+    return;
+  }
+
+  if (!p) return;
+
+  if (action === 'toggle-task') {
+    const itemId = actionEl.dataset.item;
+    const item = p.checklist.find(i => i.id === itemId);
+    if (!item) return;
+    item.completed = actionEl.checked;
+    item.completedAt = item.completed ? new Date().toISOString() : null;
+    saveDB(state.db);
+    // Soft re-render the checklist tab so visuals update without losing scroll
+    renderChecklistTab(p);
+    return;
+  }
+  if (action === 'edit-task') {
+    const item = p.checklist.find(i => i.id === actionEl.dataset.item);
+    if (!item) return;
+    if (await openTaskModal(p, item)) renderChecklistTab(p);
+    return;
+  }
+  if (action === 'delete-task') {
+    const item = p.checklist.find(i => i.id === actionEl.dataset.item);
+    if (!item) return;
+    const ok = await confirmDialog(`Delete task "${item.title}"?`, { confirmText: 'Delete', danger: true });
+    if (ok !== null) {
+      p.checklist = p.checklist.filter(i => i.id !== item.id);
+      saveDB(state.db);
+      renderChecklistTab(p);
+    }
+    return;
+  }
+  if (action === 'add-task') {
+    if (await openTaskModal(p, null)) renderChecklistTab(p);
+    return;
+  }
+  if (action === 'add-contact') {
+    if (await openContactModal(p, null)) renderContactsTab(p);
+    return;
+  }
+  if (action === 'edit-contact') {
+    const c = (p.contacts || []).find(x => x.id === actionEl.dataset.id);
+    if (c && await openContactModal(p, c)) renderContactsTab(p);
+    return;
+  }
+  if (action === 'delete-contact') {
+    const c = (p.contacts || []).find(x => x.id === actionEl.dataset.id);
+    if (!c) return;
+    const ok = await confirmDialog(`Delete contact "${c.name}"?`, { confirmText: 'Delete', danger: true });
+    if (ok !== null) {
+      p.contacts = p.contacts.filter(x => x.id !== c.id);
+      saveDB(state.db);
+      renderContactsTab(p);
+    }
+    return;
+  }
+  if (action === 'add-copurchaser') {
+    if (await openCopurchaserModal(p, null)) renderSharingTab(p);
+    return;
+  }
+  if (action === 'edit-copurchaser') {
+    const cp = (p.coPurchasers || []).find(x => x.id === actionEl.dataset.id);
+    if (cp && await openCopurchaserModal(p, cp)) renderSharingTab(p);
+    return;
+  }
+  if (action === 'delete-copurchaser') {
+    const cp = (p.coPurchasers || []).find(x => x.id === actionEl.dataset.id);
+    if (!cp) return;
+    const ok = await confirmDialog(`Remove "${cp.name}" from this purchase?`, { confirmText: 'Remove', danger: true });
+    if (ok !== null) {
+      p.coPurchasers = p.coPurchasers.filter(x => x.id !== cp.id);
+      saveDB(state.db);
+      renderSharingTab(p);
+    }
+    return;
+  }
+  if (action === 'download-doc') {
+    const d = (p.documents || []).find(x => x.id === actionEl.dataset.id);
+    if (!d) return;
+    const a = document.createElement('a');
+    a.href = d.dataUrl;
+    a.download = d.name;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    return;
+  }
+  if (action === 'delete-doc') {
+    const d = (p.documents || []).find(x => x.id === actionEl.dataset.id);
+    if (!d) return;
+    const ok = await confirmDialog(`Delete document "${d.name}"?`, { confirmText: 'Delete', danger: true });
+    if (ok !== null) {
+      p.documents = p.documents.filter(x => x.id !== d.id);
+      saveDB(state.db);
+      renderDocumentsTab(p);
+    }
+    return;
+  }
+
+  // Confirm dialog OK button
+  if (actionEl.id === 'confirm-ok-btn') {
+    const root = document.getElementById('modal-root');
+    if (root._close) root._close('ok');
+  }
+});
+
+// Handle change events for task checkbox (so click resolution above doesn't double-toggle)
+document.addEventListener('change', e => {
+  if (e.target.matches('[data-action="toggle-task"]')) {
+    const u = currentUser();
+    const p = getPurchase(state.route.params.id);
+    if (!p || p.userId !== u.id) return;
+    const item = p.checklist.find(i => i.id === e.target.dataset.item);
+    if (!item) return;
+    item.completed = e.target.checked;
+    item.completedAt = item.completed ? new Date().toISOString() : null;
+    saveDB(state.db);
+    // Visual update
+    renderChecklistTab(p);
+  }
+});
+
+/* ---------- Master render ---------- */
+function render() {
+  // Auth gate
+  if (!state.session && state.route.name !== 'auth') {
+    state.route = { name: 'auth', params: { mode: 'login' }, query: {} };
+  }
+  if (state.session && state.route.name === 'auth') {
+    state.route = { name: 'dashboard', params: {}, query: {} };
+  }
+  switch (state.route.name) {
+    case 'auth': renderAuth(); break;
+    case 'dashboard': renderDashboard(); break;
+    case 'purchase-new': renderPurchaseForm(false); break;
+    case 'purchase-edit': renderPurchaseForm(true); break;
+    case 'purchase-detail': renderPurchaseDetail(); break;
+    case 'purchase-print': renderPrintView(); break;
+    default: renderDashboard();
+  }
+}
+
+/* ---------- Init ---------- */
+state.route = parseHash();
+render();
+</script>
+</body>
+</html>
